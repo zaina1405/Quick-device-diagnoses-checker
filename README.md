@@ -1,0 +1,1 @@
+# Quick-device-diagnoses-checker
