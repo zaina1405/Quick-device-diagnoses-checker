@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardware checks | Device check</title>
+<meta name="description" content="Test your screen, touch, speakers, microphone, cameras, battery, motion sensors, keyboard, network and vibration in the browser. Nothing is uploaded.">
+<meta name="claude:search" content="The Device check hardware checks dashboard: a sticky local nav with a blue Copy report button, a results panel with a big score and coloured bar, a This device panel in monospace, a sliding-pill filter and light grey tiles for eleven checks with status chips and a faint hover spotlight.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Hardware checks | Device check">
+<meta property="og:description" content="Test your screen, touch, speakers, microphone, cameras, battery, motion sensors, keyboard, network and vibration in the browser. Nothing is uploaded.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/checks.js"></script>
+</head>
+<body class="has-lnav">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html" aria-current="page">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="used.html">Buying used</a></li>
+      <li><a href="photo.html">Photo diagnosis</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<nav class="lnav" aria-label="On this page">
+  <div class="lnav-in">
+    <span class="lnav-title">Checks</span>
+    <ul class="lnav-links">
+      <li><a href="#results">Results</a></li>
+      <li><a href="#all-checks">All checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshooter</a></li>
+    </ul>
+    <button class="btn btn-accent" type="button" id="copy-report" data-copy-report>Copy report</button>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+  <div class="wrap wide">
+    <header class="phead">
+      <h1>Hardware checks</h1>
+      <p class="lead">Each check takes about a minute. Your browser decides what it can test, so some may say they can't run on this device. Results stay in this browser.</p>
+    </header>
+    <noscript><p>The checks needs JavaScript. Everything else on this site reads fine without it.</p></noscript>
+    <div class="dash" id="results">
+      <section class="panel" aria-labelledby="h-score">
+        <h2 id="h-score">Results so far</h2>
+        <div class="score" id="score"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-device">
+        <h2 id="h-device">This device</h2>
+        <div class="device" id="device"></div>
+      </section>
+    </div>
+    <section id="all-checks" aria-labelledby="h-checks">
+      <div class="tests-bar">
+        <h2 id="h-checks">All checks</h2>
+        <fieldset class="seg" id="filter">
+          <legend class="sr">Show</legend>
+          <label><input type="radio" name="show" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="show" value="none"><span>Not run</span></label>
+          <label><input type="radio" name="show" value="issue"><span>Problems</span></label>
+          <label><input type="radio" name="show" value="pass"><span>Working</span></label>
+        </fieldset>
+      </div>
+      <div class="tests" id="tests"></div>
+      <p class="tests-empty" id="tests-empty" hidden>Nothing here yet. Choose All to see every check.</p>
+      <div class="checks-foot">
+        <button class="btn" type="button" data-copy-report>Copy report</button>
+        <button class="btn btn-line" type="button" id="clear-results">Clear results</button>
+      </div>
+      <p class="copied" id="copy-msg" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html" aria-current="page">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html">Buying used</a></li>
+          <li><a href="photo.html">Photo diagnosis</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="faq.html">Questions people ask</a></li>
+          <li><a href="support.html">Ask a technician</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

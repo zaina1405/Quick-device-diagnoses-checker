@@ -1,0 +1,14 @@
+{
+  "name": "Device check",
+  "short_name": "Device check",
+  "description": "Check a phone, tablet or laptop for hardware problems, then find a fix or a clear answer on when it needs a shop.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fbfbfd",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

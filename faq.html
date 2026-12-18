@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions people ask | Device check</title>
+<meta name="description" content="What Device check can and can&#39;t test, how to check battery health, built-in diagnostics, backups, repairing older devices and recycling.">
+<meta name="claude:search" content="The Device check FAQ: a search field above a ruled accordion list of questions with plus icons that turn into crosses and open smoothly. Covers what a browser can test, battery health, built-in diagnostics, backups and recycling.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Questions people ask | Device check">
+<meta property="og:description" content="What Device check can and can&#39;t test, how to check battery health, built-in diagnostics, backups, repairing older devices and recycling.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/faq.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="used.html">Buying used</a></li>
+      <li><a href="photo.html">Photo diagnosis</a></li>
+      <li><a href="faq.html" aria-current="page">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <div class="wrap faq-wrap">
+    <header class="phead">
+      <h1>Questions people ask</h1>
+      <p class="lead">What the checks can and can't tell you, where to find the tools built into your device, and what to do with one that can't be saved.</p>
+    </header>
+    <label class="search"><span class="sr">Search the questions</span>
+      <input type="search" id="faq-q" placeholder="Search, e.g. battery health" autocomplete="off">
+    </label>
+    <div id="faq" class="faq" style="margin-top:24px">
+      <details id="faq-0">
+        <summary>Is this a real hardware diagnostic?</summary>
+        <div class="a"><p>Partly. A website can only use the parts of your device the browser allows: the screen, touch, speakers, microphone, cameras, motion sensors, keyboard, and on some browsers the battery level and vibration.</p><p>It can&#39;t read battery health, storage health, temperatures or the inside of the device. For those, use the built-in tools listed below. The checks here are still enough to answer most &quot;is it broken or is it me?&quot; questions.</p></div>
+      </details>
+      <details id="faq-1">
+        <summary>Does anything get uploaded or saved?</summary>
+        <div class="a"><p>No. Every check runs in your browser. The camera preview and microphone meter never leave your device, and a microphone recording is only kept until you close the check.</p><p>Your check results are saved in this browser only, so they&#39;re still there next time. Use &quot;Clear results&quot; to remove them.</p></div>
+      </details>
+      <details id="faq-2">
+        <summary>Why do some checks say &quot;not supported&quot;?</summary>
+        <div class="a"><p>Browsers differ in what they allow websites to use:</p><ul><li>iPhone and iPad: no battery information and no vibration, in any browser, because Apple only allows its own engine.</li><li>Firefox and Safari on computers: no battery information.</li><li>Laptops and desktops: usually no motion sensors, touchscreen or vibration motor, so those checks don&#39;t apply.</li></ul><p>&quot;Not supported&quot; means the browser can&#39;t test it. It doesn&#39;t mean that part of your device is broken.</p></div>
+      </details>
+      <details id="faq-3">
+        <summary>A check says &quot;blocked&quot;. What do I do?</summary>
+        <div class="a"><p>Blocked means the browser refused access, usually because a permission was denied.</p><ul><li>Chrome or Edge: tap the icon left of the address, open site settings, and allow the camera, microphone or motion sensors.</li><li>Safari on iPhone or iPad: tap the page menu button in the address bar (tap More if you see it), choose Website Settings, and set Camera and Microphone to Ask or Allow. You can also go to Settings &gt; Apps &gt; Safari &gt; Camera (or Microphone).</li><li>If the app is shown inside another page (like a preview), open it from its own address instead. Embedded pages often can&#39;t use the camera, microphone or sensors.</li></ul></div>
+      </details>
+      <details id="faq-4">
+        <summary>How do I check battery health properly?</summary>
+        <div class="a"><p>Battery health (how much charge the battery can still hold compared with new) needs your system&#39;s own tools:</p><ul><li>iPhone: Settings &gt; Battery &gt; Battery Health (on iPhone 14 or older it&#39;s called Battery Health &amp; Charging). Below about 80% maximum capacity means the battery is worn.</li><li>Mac: System Settings &gt; Battery, then click the info button next to Charging (or Battery Health). For the cycle count, hold Option, open the Apple menu &gt; System Information, and click Power.</li><li>Windows laptop: open Terminal or Command Prompt and run &quot;powercfg /batteryreport&quot;. Open the report it saves (battery-report.html in your user folder) and compare Design capacity with Full charge capacity.</li><li>Android: varies by brand. Pixel 8a and newer: Settings &gt; Battery &gt; Battery health. Samsung: Settings &gt; Battery (or Device care &gt; Battery), and Settings &gt; Device care &gt; Diagnostics includes a Battery status test.</li><li>iPad: Settings &gt; Battery &gt; Battery Health on iPad Pro (M4 or later), iPad Air (M2 or later), iPad mini (A17 Pro or later) and iPad (A16). On older iPads, an Apple Store or repair shop can check.</li></ul></div>
+      </details>
+      <details id="faq-5">
+        <summary>What built-in diagnostics does my device have?</summary>
+        <div class="a"><p>Most devices have deeper tests built in that a website can&#39;t run:</p><ul><li>Mac with Apple silicon: shut down, then press and hold the power button until startup options appear. Let go, then press and hold Command-D to run Apple Diagnostics. Intel Mac: hold D as it starts up (or Option-D if that doesn&#39;t work).</li><li>Windows: search for &quot;Windows Memory Diagnostic&quot; to test RAM. To check the drive, right-click it in File Explorer, choose Properties &gt; Tools &gt; Check, or run &quot;chkdsk C: /scan&quot; in Terminal (Admin).</li><li>Dell, HP and Lenovo laptops: Dell: press F12 at the Dell logo and choose Diagnostics. HP: press Esc at startup, then F2. Lenovo: open Lenovo Vantage and run Hardware scan, or on many ThinkPads press F10 at startup for the UEFI diagnostics.</li><li>Samsung phones and tablets: Settings &gt; Device care &gt; Diagnostics &gt; Phone diagnostics &gt; Test all, or the Samsung Members app &gt; Support &gt; View tests. It checks almost every part.</li><li>Many Android phones: dialling *#*#4636#*#* opens a hidden testing screen with phone and network info (and on some phones, battery info). It varies by brand and doesn&#39;t work on every phone.</li></ul></div>
+      </details>
+      <details id="faq-6">
+        <summary>Should I repair it myself?</summary>
+        <div class="a"><p>Cleaning ports and vents, changing settings, and replacing a laptop&#39;s RAM, SSD or screw-in battery are good DIY jobs. Step-by-step guides with photos for most devices are on iFixit (ifixit.com).</p><p>Leave it to a shop when it means opening a phone or tablet (glued glass and batteries), anything involving a swollen or damaged battery, or soldering. Opening a device can also end its warranty, so check that first.</p></div>
+      </details>
+      <details id="faq-7">
+        <summary>Is it worth repairing an older device?</summary>
+        <div class="a"><p>Usually, yes. A new battery, charging port or screen costs much less than a new device, and most of a phone&#39;s lifetime carbon footprint comes from making it, not using it (roughly 75 to 85%, according to Apple&#39;s and Google&#39;s own environmental reports).</p><p>It&#39;s less worth it when the repair costs more than half the price of a similar used device, or when the device no longer gets security updates.</p></div>
+      </details>
+      <details id="faq-8">
+        <summary>How do I back up before a repair?</summary>
+        <div class="a"><ul><li>iPhone and iPad: Settings &gt; your name &gt; iCloud &gt; iCloud Backup &gt; Back Up Now, or connect to a computer and back up with Finder (Mac) or the Apple Devices app (Windows).</li><li>Android: Settings &gt; Google &gt; All services &gt; Backup, then tap Back up now (menu names vary by brand). Also make sure Google Photos is backing up your photos.</li><li>Laptop: copy your documents and photos to an external drive or cloud storage like OneDrive, iCloud Drive or Google Drive.</li></ul><p>You don&#39;t need to give a shop your passcode for most repairs. Ask if they actually need it.</p></div>
+      </details>
+      <details id="faq-9">
+        <summary>What do I do with a device that can&#39;t be saved?</summary>
+        <div class="a"><ul><li>Back up anything you need, sign out of your accounts, then factory reset it to erase your data.</li><li>Remove the SIM and memory card.</li><li>Sell it for parts or trade it in. Even broken devices are worth something to repair shops.</li><li>Otherwise, take it to an e-waste or electronics recycling drop-off. Many phone shops and electronics stores accept old devices for free.</li><li>Never put devices or batteries in household rubbish. Lithium batteries cause fires in bin lorries and recycling centres.</li></ul></div>
+      </details>
+      <details id="faq-10">
+        <summary>Does the app work offline?</summary>
+        <div class="a"><p>Yes, after your first visit. Pages you have opened load without a connection. The network check and Photo diagnosis still need one.</p></div>
+      </details>
+      <details id="faq-11">
+        <summary>Can anyone see or hear me during the camera and mic checks?</summary>
+        <div class="a"><p>No. The camera and microphone only turn on when you start the Cameras, Microphone or Speaker + mic loopback check, and your browser asks you first. The picture and sound stay on your device: the page only shows the picture on your screen or measures how loud the sound is. Nothing is sent to a server, saved or uploaded, so nobody can watch or listen.</p><p>The optional 3-second recording in the Microphone check is kept only in your browser&#39;s memory and is thrown away when the check ends.</p><p>When a check ends, whether you finish it, close it or leave the page, the page switches the camera and microphone off and the camera light goes off. You can take back permission any time in your browser&#39;s site settings. The Privacy page has the details.</p></div>
+      </details>
+    </div>
+  </div>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html">Buying used</a></li>
+          <li><a href="photo.html">Photo diagnosis</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="faq.html" aria-current="page">Questions people ask</a></li>
+          <li><a href="support.html">Ask a technician</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

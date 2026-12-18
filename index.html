@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Device check: find out what&#39;s wrong with your phone, tablet or laptop</title>
+<meta name="description" content="Free hardware checks, a symptom troubleshooter and 58 step-by-step repair guides for phones, tablets and laptops. Runs in your browser.">
+<meta name="claude:search" content="Home page of Device check, a calm, Apple-like white and light grey site with one blue accent. It opens with the tool itself (&quot;What&#39;s wrong with your device?&quot;), a phone, tablet or laptop picker with line drawings, a guide search and common symptoms, then a sticky how-it-works, the list of hardware checks, sourced e-waste facts and a note about iPhone limits.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Device check: find out what&#39;s wrong with your phone, tablet or laptop">
+<meta property="og:description" content="Free hardware checks, a symptom troubleshooter and 58 step-by-step repair guides for phones, tablets and laptops. Runs in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="used.html">Buying used</a></li>
+      <li><a href="photo.html">Photo diagnosis</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap wide hero-in">
+      <div>
+        <h1 id="hero-h"><span class="ln">What's wrong</span> <span class="ln">with your device?</span></h1>
+        <p class="lead">Pick your device, then run a quick check or describe the problem. You'll get steps to try at home, or a straight answer on when it needs a shop.</p>
+        <form class="tool" action="guides.html" method="get" role="search" aria-label="Find a fix">
+          <div>
+            <p class="tool-label" id="dev-l">Your device</p>
+            <div class="seg seg-big" id="home-device" role="radiogroup" aria-labelledby="dev-l">
+              <label><input type="radio" name="d" value="phone" checked><span>Phone</span></label>
+              <label><input type="radio" name="d" value="tablet"><span>Tablet</span></label>
+              <label><input type="radio" name="d" value="laptop"><span>Laptop</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="tool-label" for="home-q">Describe the problem</label>
+            <div class="tool-search">
+              <div class="search"><input type="search" id="home-q" name="q" placeholder="e.g. won't charge, screen flickers" autocomplete="off"></div>
+              <button class="btn btn-accent" type="submit">Search guides</button>
+            </div>
+          </div>
+          <div>
+            <p class="tool-label" id="sym-l">Or start from a common problem</p>
+            <ul class="symptoms" aria-labelledby="sym-l">
+              <li><a data-symptom="not-charging" href="troubleshoot.html#symptom=not-charging">Won't charge</a></li>
+              <li><a data-symptom="battery-drain" href="troubleshoot.html#symptom=battery-drain">Battery dies fast</a></li>
+              <li><a data-symptom="screen" href="troubleshoot.html#symptom=screen">Cracked or flickering screen</a></li>
+              <li><a data-symptom="no-power" href="troubleshoot.html#symptom=no-power">Won't turn on</a></li>
+              <li><a data-symptom="slow" href="troubleshoot.html#symptom=slow">Slow or freezing</a></li>
+              <li><a data-symptom="sound" href="troubleshoot.html#symptom=sound">No sound</a></li>
+              <li><a data-symptom="wifi" href="troubleshoot.html#symptom=wifi">Wi-Fi problems</a></li>
+              <li><a data-symptom="water" href="troubleshoot.html#symptom=water">It got wet</a></li>
+            </ul>
+          </div>
+        </form>
+        <nav class="jump" aria-label="Other ways in">
+          <a href="checks.html"><b>Run the checks</b><span>Screen, touch, sound, cameras and more, about a minute each</span></a>
+          <a href="troubleshoot.html"><b>Answer a few questions</b><span>Narrow down the cause one step at a time</span></a>
+          <a href="used.html"><b>Buying used?</b><span>A checklist to take with you, and repair or replace sums</span></a>
+        </nav>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- .hero-tilt follows the pointer; .hero-art itself settles as you scroll (home.js) -->
+        <div class="hero-tilt">
+        <svg class="art on" data-device="phone" viewBox="0 0 220 400" role="img" aria-label="Line drawing of a phone showing check results">
+    <rect class="b" x="20" y="10" width="180" height="380" rx="32"/>
+    <rect class="s" x="32" y="22" width="156" height="356" rx="22"/>
+    <circle class="dot" cx="110" cy="38" r="3.5"/>
+    <path class="k" d="M204 112v40M16 104v22M16 136v22"/>
+    <path class="bar" d="M56 70H120"/>
+    <circle cx="110" cy="140" r="34" fill="none" stroke="var(--paper-3)" stroke-width="8"/>
+      <circle cx="110" cy="140" r="34" class="ring" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="153.8 213.6" transform="rotate(-90 110 140)"/>
+    <path class="tick" d="M57 214l4 4 8-9"/><path class="bar" d="M86 214H156"/><path class="tick" d="M57 248l4 4 8-9"/><path class="bar" d="M86 248H141"/><path class="cross" d="M58 277l10 10"/><path class="cross c2" d="M68 277l-10 10"/><path class="bar" d="M86 282H156"/><path class="tick" d="M57 316l4 4 8-9"/><path class="bar" d="M86 316H141"/><path class="tick" d="M57 350l4 4 8-9"/><path class="bar" d="M86 350H156"/>
+  </svg>
+        <svg class="art " data-device="tablet" viewBox="0 0 340 440" role="img" aria-label="Line drawing of a tablet showing check results">
+    <rect class="b" x="20" y="20" width="300" height="400" rx="28"/>
+    <rect class="s" x="36" y="36" width="268" height="368" rx="14"/>
+    <circle class="dot" cx="170" cy="28" r="3"/>
+    <path class="k" d="M324 90v36"/>
+    <path class="bar" d="M64 74H150"/>
+    <circle cx="116" cy="150" r="40" fill="none" stroke="var(--paper-3)" stroke-width="8"/>
+      <circle cx="116" cy="150" r="40" class="ring" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="150.8 251.3" transform="rotate(-90 116 150)"/>
+    <path class="tick" d="M187 122l4 4 8-9"/><path class="bar" d="M216 122H272"/><path class="cross" d="M188 149l10 10"/><path class="cross c2" d="M198 149l-10 10"/><path class="bar" d="M216 154H260"/><path class="tick" d="M187 186l4 4 8-9"/><path class="bar" d="M216 186H272"/>
+    <path class="tick" d="M65 244l4 4 8-9"/><path class="bar" d="M94 244H220"/><path class="tick" d="M65 280l4 4 8-9"/><path class="bar" d="M94 280H193"/><path class="tick" d="M65 316l4 4 8-9"/><path class="bar" d="M94 316H220"/><path class="cross" d="M66 347l10 10"/><path class="cross c2" d="M76 347l-10 10"/><path class="bar" d="M94 352H193"/><path class="tick" d="M65 388l4 4 8-9"/><path class="bar" d="M94 388H220"/>
+  </svg>
+        <svg class="art " data-device="laptop" viewBox="0 0 460 320" role="img" aria-label="Line drawing of a laptop showing check results">
+    <rect class="b" x="62" y="24" width="336" height="224" rx="14"/>
+    <rect class="s" x="76" y="38" width="308" height="196" rx="4"/>
+    <circle class="dot" cx="230" cy="31" r="2.5"/>
+    <path class="b" d="M22 256h416l14 20a8 8 0 0 1-7 12H15a8 8 0 0 1-7-12z"/>
+    <path class="k" d="M200 256v4a4 4 0 0 0 4 4h52a4 4 0 0 0 4-4v-4"/>
+    <path class="bar" d="M100 64H170"/>
+    <circle cx="144" cy="146" r="38" fill="none" stroke="var(--paper-3)" stroke-width="8"/>
+      <circle cx="144" cy="146" r="38" class="ring" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="195.8 238.8" transform="rotate(-90 144 146)"/>
+    <path class="tick" d="M215 98l4 4 8-9"/><path class="bar" d="M244 98H321"/><path class="tick" d="M215 130l4 4 8-9"/><path class="bar" d="M244 130H304.5"/><path class="tick" d="M215 162l4 4 8-9"/><path class="bar" d="M244 162H321"/><path class="cross" d="M216 189l10 10"/><path class="cross c2" d="M226 189l-10 10"/><path class="bar" d="M244 194H304.5"/><path class="tick" d="M215 226l4 4 8-9"/><path class="bar" d="M244 226H321"/>
+  </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="how-h">
+    <div class="wrap wide">
+      <h2 id="how-h" class="reveal">How it works</h2>
+      <div class="how">
+        <div class="how-fig" aria-hidden="true">
+          <svg class="art" viewBox="0 0 220 400" role="img" aria-label="Line drawing of a phone. Its screen changes with each step.">
+      <rect class="b" x="20" y="10" width="180" height="380" rx="32"/>
+      <rect class="s" x="32" y="22" width="156" height="356" rx="22"/>
+      <circle class="dot" cx="110" cy="38" r="3.5"/>
+      <path class="k" d="M204 112v40M16 104v22M16 136v22"/>
+      <!-- Step 1: checks run. Each row ticks off as you scroll; one fails. -->
+      <g class="state on" data-step="1">
+        <path class="bar" d="M56 70H120"/>
+        <circle cx="110" cy="140" r="34" fill="none" stroke="var(--paper-3)" stroke-width="8"/>
+        <circle class="ring" cx="110" cy="140" r="34" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="80 200" transform="rotate(-90 110 140)"/>
+        <g class="row"><path class="tick" pathLength="1" d="M57 214l4 4 8-9"/><path class="bar" d="M86 214H156"/></g>
+        <g class="row"><path class="tick" pathLength="1" d="M57 248l4 4 8-9"/><path class="bar" d="M86 248H141"/></g>
+        <g class="row" data-fail><path class="cross" pathLength="1" d="M58 277l10 10"/><path class="cross c2" pathLength="1" d="M68 277l-10 10"/><path class="bar" d="M86 282H156"/></g>
+        <g class="row"><path class="tick" pathLength="1" d="M57 316l4 4 8-9"/><path class="bar" d="M86 316H141"/></g>
+        <g class="row"><path class="tick" pathLength="1" d="M57 350l4 4 8-9"/><path class="bar" d="M86 350H156"/></g>
+      </g>
+      <!-- Step 2: the troubleshooter asks, you answer -->
+      <g class="state" data-step="2">
+        <path class="bar" d="M56 70H128"/>
+        <g class="row"><rect class="qb" x="46" y="96" width="112" height="36" rx="12"/><path class="bar" d="M62 114H134"/></g>
+        <g class="row"><rect class="ab" x="104" y="142" width="70" height="30" rx="15"/><path class="abar" d="M120 157H158"/></g>
+        <g class="row"><rect class="qb" x="46" y="186" width="112" height="36" rx="12"/><path class="bar" d="M62 204H120"/></g>
+        <g class="row"><rect class="ab" x="116" y="232" width="58" height="30" rx="15"/><path class="abar" d="M132 247H158"/></g>
+        <g class="row"><rect class="qb" x="46" y="276" width="112" height="36" rx="12"/><path class="bar" d="M62 294H134"/></g>
+        <g class="row"><rect class="ab" x="104" y="322" width="70" height="30" rx="15"/><path class="abar" d="M120 337H158"/></g>
+      </g>
+      <!-- Step 3: numbered repair steps fill in, the progress bar grows -->
+      <g class="state" data-step="3">
+        <path class="bar" d="M56 70H140"/>
+        <g class="srow"><circle class="numc" cx="58" cy="114" r="13"/><circle class="numdot" cx="58" cy="114" r="13"/><text class="num" x="58" y="119" text-anchor="middle">1</text><text class="num on-acc" x="58" y="119" text-anchor="middle">1</text><path class="bar" d="M86 108H160"/><path class="fill" pathLength="1" d="M86 108H160"/><path class="bar" d="M86 126H128"/></g>
+        <g class="srow"><circle class="numc" cx="58" cy="174" r="13"/><circle class="numdot" cx="58" cy="174" r="13"/><text class="num" x="58" y="179" text-anchor="middle">2</text><text class="num on-acc" x="58" y="179" text-anchor="middle">2</text><path class="bar" d="M86 168H160"/><path class="fill" pathLength="1" d="M86 168H160"/><path class="bar" d="M86 186H142"/></g>
+        <g class="srow"><circle class="numc" cx="58" cy="234" r="13"/><circle class="numdot" cx="58" cy="234" r="13"/><text class="num" x="58" y="239" text-anchor="middle">3</text><text class="num on-acc" x="58" y="239" text-anchor="middle">3</text><path class="bar" d="M86 228H160"/><path class="fill" pathLength="1" d="M86 228H160"/><path class="bar" d="M86 246H128"/></g>
+        <g class="srow"><circle class="numc" cx="58" cy="294" r="13"/><circle class="numdot" cx="58" cy="294" r="13"/><text class="num" x="58" y="299" text-anchor="middle">4</text><text class="num on-acc" x="58" y="299" text-anchor="middle">4</text><path class="bar" d="M86 288H160"/><path class="fill" pathLength="1" d="M86 288H160"/><path class="bar" d="M86 306H142"/></g>
+        <path class="bar thin" d="M52 350H168"/>
+        <path class="acc prog" pathLength="1" d="M52 350H168"/>
+      </g>
+    </svg>
+        </div>
+        <ol class="how-steps">
+          <li class="how-step">
+            <p class="how-num">01</p>
+            <h3>Test the parts your browser can reach</h3>
+            <p>Fill the screen with solid colours to spot dead pixels, draw over a touch grid, play tones through each speaker and watch the microphone meter. If your browser can't run a check, it says so instead of guessing.</p>
+            <p><a class="more-link" href="checks.html">Open the checks</a></p>
+          </li>
+          <li class="how-step">
+            <p class="how-num">02</p>
+            <h3>Describe what's going wrong</h3>
+            <p>The troubleshooter asks one question at a time, like whether it shows any sign of life on a charger, and narrows it down from there.</p>
+            <p><a class="more-link" href="troubleshoot.html">Start the troubleshooter</a></p>
+          </li>
+          <li class="how-step">
+            <p class="how-num">03</p>
+            <h3>Fix it at home, or know it needs a shop</h3>
+            <p>You get numbered steps with the time and tools they need, or a clear sign that it's a shop job, with what to ask for before you pay.</p>
+            <p><a class="more-link" href="guides.html">Browse the repair guides</a></p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="can-h">
+    <div class="wrap wide">
+      <div class="shead reveal">
+        <h2 id="can-h">What it can check</h2>
+        <p>Eleven checks, each about a minute. Pick one to start it.</p>
+      </div>
+      <ul class="can-check" data-stagger>
+        <li><a href="checks.html#run=screen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h2M7 12h2"/></svg><span>Screen colours</span></a></li>
+        <li><a href="checks.html#run=touch"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 3 1.7V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L5 15a1.8 1.8 0 0 1 3-2l1 1.2"/></svg><span>Touch grid</span></a></li>
+        <li><a href="checks.html#run=speakers"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Speakers</span></a></li>
+        <li><a href="checks.html#run=microphone"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Microphone</span></a></li>
+        <li><a href="checks.html#run=loopback"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l4 3V7L6 10z"/><path d="M14 9.5a3.5 3.5 0 0 1 0 5"/><rect x="17" y="5" width="4" height="8" rx="2"/><path d="M19 13v3"/></svg><span>Speaker + mic loopback</span></a></li>
+        <li><a href="checks.html#run=camera"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Cameras</span></a></li>
+        <li><a href="checks.html#run=battery"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M11 8.5L8.5 12H12l-2.5 3.5"/></svg><span>Battery and charging</span></a></li>
+        <li><a href="checks.html#run=motion"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9a9 9 0 0 1 0 6M21 9a9 9 0 0 1 0 6"/></svg><span>Motion sensors</span></a></li>
+        <li><a href="checks.html#run=keyboard"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Keyboard</span></a></li>
+        <li><a href="checks.html#run=network"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span>Network</span></a></li>
+        <li><a href="checks.html#run=vibration"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4"/></svg><span>Vibration</span></a></li>
+      </ul>
+      <p class="can-note">No website can read battery health, storage health or temperatures. For those, the <a href="faq.html">FAQ</a> points you to the tools already built into your device.</p>
+    </div>
+  </section>
+
+  <section class="section tight alt" aria-labelledby="ios-h">
+    <div class="wrap wide note-band">
+      <svg class="art" viewBox="0 0 220 400" aria-hidden="true" focusable="false">
+    <rect class="b" x="20" y="10" width="180" height="380" rx="32"/>
+    <rect class="s" x="32" y="22" width="156" height="356" rx="22"/>
+    <circle class="dot" cx="110" cy="38" r="3.5"/>
+    <path class="k" d="M204 112v40M16 104v22M16 136v22"/>
+    <path class="tick" d="M57 90l4 4 8-9"/><path class="bar" d="M86 90H156"/><path class="cross" d="M58 125l10 10M68 125l-10 10"/><path class="bar" d="M86 130H141"/><path class="tick" d="M57 170l4 4 8-9"/><path class="bar" d="M86 170H156"/><path class="cross" d="M58 205l10 10M68 205l-10 10"/><path class="bar" d="M86 210H141"/><path class="tick" d="M57 250l4 4 8-9"/><path class="bar" d="M86 250H156"/><path class="tick" d="M57 290l4 4 8-9"/><path class="bar" d="M86 290H141"/>
+  </svg>
+      <div>
+        <h2 id="ios-h">On an iPhone or iPad?</h2>
+        <p>Every browser on iPhone and iPad uses Apple's engine, so a few checks can't run there: websites can't use the vibration motor or read the battery level. The rest work as normal.</p>
+        <p>For what the checks can't reach, <a href="photo.html">Photo diagnosis</a> can help. Upload a screenshot of your battery health screen or a photo of the damage, and it suggests what's wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="facts-h">
+    <div class="wrap wide facts">
+      <div class="fact-lead">
+        <h2 id="facts-h">Why fixing beats replacing</h2>
+        <div class="fact-hero">
+          <p class="fact-big"><span class="sr">83%</span><span aria-hidden="true"><span class="count" data-to="83">83</span>%</span></p>
+          <!-- Decorative: the same 83% as a ring. It drifts a little with scroll (home.js). -->
+          <svg class="fact-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="t" cx="60" cy="60" r="48"/><circle class="v" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="83 200" transform="rotate(-90 60 60)"/></svg>
+        </div>
+        <p>of the estimated 146 million tonnes of CO2-equivalent that smartphones caused in 2022 came from making, shipping and using new phones in their first year, mostly from making them.</p>
+        <p class="src">Source: Deloitte TMT Predictions 2022</p>
+      </div>
+      <ul class="fact-list">
+        <li class="reveal"><p>The world produced a record 62 million tonnes of electronic waste in 2022.</p><p class="src">Source: UN Global E-waste Monitor 2024 (ITU and UNITAR)</p></li>
+        <li class="reveal"><p>Only 22.3 percent of the e-waste produced in 2022 was documented as properly collected and recycled.</p><p class="src">Source: UN Global E-waste Monitor 2024 (ITU and UNITAR)</p></li>
+        <li class="reveal"><p>E-waste is expected to reach 82 million tonnes a year by 2030, while the documented recycling rate is projected to fall to 20 percent.</p><p class="src">Source: UN Global E-waste Monitor 2024 (ITU and UNITAR)</p></li>
+        <li class="reveal"><p>About 62 billion US dollars&#39; worth of recoverable materials in 2022 e-waste were not documented as recycled.</p><p class="src">Source: UN Global E-waste Monitor 2024 (ITU and UNITAR)</p></li>
+        <li class="reveal"><p>Keeping a phone for longer is the single biggest factor that could reduce its carbon footprint.</p><p class="src">Source: Deloitte TMT Predictions 2022</p></li>
+        <li class="reveal"><p>Since 20 June 2025, new phones sold in the EU must have key spare parts available for at least 7 years and operating system updates for at least 5 years after the model stops being sold, and batteries must keep 80 percent of their capacity after at least 800 charge cycles.</p><p class="src">Source: European Commission, EU ecodesign rules for smartphones and tablets, 2025</p></li>
+        <li class="reveal"><p>iPhone 15 and later batteries are designed to keep 80 percent of their original capacity after 1,000 full charge cycles, double the 500 cycles for iPhone 14 and earlier.</p><p class="src">Source: Apple Support, iPhone battery and performance, 2024</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" aria-label="More tools">
+    <div class="wrap wide split">
+      <div class="reveal">
+        <h2>Buying a used device?</h2>
+        <p>Take a checklist with you. It covers the locks that can make a phone useless, the battery, the screen and the ports, and tells you which problems mean walk away.</p>
+        <a class="more-link" href="used.html">Open the checklist</a>
+      </div>
+      <div class="reveal">
+        <h2>Repair or replace?</h2>
+        <p>Put in the repair quote, what it cost and how old it is. You get a suggestion with the reasons spelled out, starting with the 50 percent rule.</p>
+        <a class="more-link" href="used.html#repair">Work it out</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html">Buying used</a></li>
+          <li><a href="photo.html">Photo diagnosis</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="faq.html">Questions people ask</a></li>
+          <li><a href="support.html">Ask a technician</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

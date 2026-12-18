@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Device check</title>
+<meta name="description" content="Device check doesn&#39;t collect your data: no accounts, analytics, ads or tracking. What runs locally, what&#39;s saved, and how optional Photo diagnosis works.">
+<meta name="claude:search" content="The Device check privacy page: a sticky local nav with section links above a single readable column of plain-language headings and bullet lists about local checks, browser storage, server logs, optional Photo diagnosis and the open-source code.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Privacy | Device check">
+<meta property="og:description" content="Device check doesn&#39;t collect your data: no accounts, analytics, ads or tracking. What runs locally, what&#39;s saved, and how optional Photo diagnosis works.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/privacy.js"></script>
+</head>
+<body class="has-lnav">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="used.html">Buying used</a></li>
+      <li><a href="photo.html">Photo diagnosis</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<nav class="lnav" aria-label="On this page">
+  <div class="lnav-in">
+    <span class="lnav-title">Privacy</span>
+    <ul class="lnav-links">
+      <li><a href="#camera-mic">Camera and microphone</a></li>
+      <li><a href="#p-checks">Other checks</a></li>
+      <li><a href="#p-saved">Saved on your device</a></li>
+      <li><a href="#p-servers">Other servers</a></li>
+      <li><a href="#p-photo">Photo diagnosis</a></li>
+      <li><a href="#p-source">Open source</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+  <div class="wrap read">
+    <header class="phead">
+      <h1>Privacy</h1>
+      <p class="lead">Device check doesn't collect your data. There are no accounts, no analytics, no ads and no tracking cookies. The one exception is optional Photo diagnosis, which only sends anything if you turn it on.</p>
+    </header>
+    <div class="prose">
+      <h2 id="camera-mic">Your camera and microphone</h2>
+      <ul>
+        <li>The camera and microphone only turn on when you start the Cameras, Microphone or Speaker + mic loopback check. Your browser asks you first, and you can say no.</li>
+        <li>The picture and sound stay on your device. The page only shows the camera picture on your screen, or measures how loud the sound is. Nothing is sent to a server, saved or uploaded, and nobody can watch or listen.</li>
+        <li>The Microphone check has an optional button that records 3 seconds so you can hear yourself. That clip is kept only in your browser's memory, plays back on this page, and is thrown away when the check ends.</li>
+        <li>When a check ends, whether you finish it, close it or leave the page, the page switches the camera and microphone off. Your camera light and your browser's camera or mic indicator go off too.</li>
+        <li>You can take back permission at any time in your browser's site settings for this site.</li>
+        <li>The one exception is optional <a href="#p-photo">Photo diagnosis</a>. It doesn't turn on your camera or microphone. It only sends photos you pick yourself to Google, and only after you turn it on.</li>
+      </ul>
+      <p>You can check all of this yourself, because the code is open source<span data-repo></span>.</p>
+      <h2 id="p-checks">What happens during the other checks</h2>
+      <ul>
+        <li>Every check runs in your browser. Apart from the network check (see below), none of them sends anything off your device.</li>
+        <li>Your browser asks before a check can use the camera or microphone, and on iPhone and iPad the motion sensors too. You can say no.</li>
+      </ul>
+      <h2 id="p-saved">What's saved on your device</h2>
+      <p>Check results are saved in your browser's local storage so they're still there next time. They never leave your device. Press <strong>Clear results</strong> on the <a href="checks.html">Checks page</a> to delete them.</p>
+      <p>A few smaller things stay in your browser too. The device you pick on the home page, your place in the troubleshooter and your Buying used answers are kept only until you close the tab. If you choose Light or Dark in the footer, that choice is saved until you switch back to Auto. The site also keeps a copy of its own pages in your browser so it can open without a connection.</p>
+      <h2 id="p-servers">What other servers can see</h2>
+      <ul>
+        <li>Like any website, the server hosting these pages may keep standard access logs, such as your IP address and the time you visited.</li>
+        <li>The network check sends a few tiny requests to this same site to time your connection.</li>
+      </ul>
+      <h2 id="p-photo">Optional Photo diagnosis</h2>
+      <ul>
+        <li>Photo diagnosis is off until you tick the box that turns it on.</li>
+        <li>When you use it, the photos and text you submit are sent straight from your browser to Google's Gemini API, using an API key you provide. They don't pass through any Device check server.</li>
+        <li>Google's own terms apply to what you send. On Google's free tier, Google may use it to improve its products, and people at Google may review it.</li>
+        <li>Your key stays in your browser. If you tick "Remember my key", it's saved in this browser's local storage until you untick it.</li>
+        <li>Photos are shrunk before sending, which also removes most hidden photo details such as location.</li>
+      </ul>
+      <h2 id="p-source">Open source</h2>
+      <p>Device check is open source, so you don't have to take our word for any of this. You can read every line of the code and check what it does<span id="repo-wrap" data-repo></span>.</p>
+      <p class="mute">Last updated December 2026. If this changes, for example if an optional feature ever sends anything off your device, this page will say so before you use it.</p>
+    </div>
+  </div>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html">Buying used</a></li>
+          <li><a href="photo.html">Photo diagnosis</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="faq.html">Questions people ask</a></li>
+          <li><a href="support.html">Ask a technician</a></li>
+          <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

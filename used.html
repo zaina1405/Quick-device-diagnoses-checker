@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buying a used phone, tablet or laptop | Device check</title>
+<meta name="description" content="A step-by-step checklist for inspecting a used phone, tablet or laptop before you pay, and a calculator for whether a repair is worth it.">
+<meta name="claude:search" content="The Device check Buying used page: a sticky local nav, a device segmented control, a ruled inspection checklist grouped by area with red walk-away labels and Passed, Problem, Skip toggles, a sticky summary panel with a count, bar and verdict, then a grey Repair or replace calculator with a plain-language recommendation.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Buying a used phone, tablet or laptop | Device check">
+<meta property="og:description" content="A step-by-step checklist for inspecting a used phone, tablet or laptop before you pay, and a calculator for whether a repair is worth it.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/used.js"></script>
+</head>
+<body class="has-lnav">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="used.html" aria-current="page">Buying used</a></li>
+      <li><a href="photo.html">Photo diagnosis</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<nav class="lnav" aria-label="On this page">
+  <div class="lnav-in">
+    <span class="lnav-title">Buying used</span>
+    <ul class="lnav-links">
+      <li><a href="#checklist-h">Checklist</a></li>
+      <li><a href="#repair">Repair or replace</a></li>
+      <li><a href="checks.html">Hardware checks</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" tabindex="-1" class="flush">
+  <div class="wrap wide">
+    <header class="phead">
+      <h1>Buying a used device?</h1>
+      <p class="lead">Go through this with the device in your hands, before any money changes hands. A few problems mean walk away whatever the price. Others are a reason to ask for less.</p>
+    </header>
+    <noscript><p>The checklist needs JavaScript. Everything else on this site reads fine without it.</p></noscript>
+  </div>
+  <section class="wrap wide" aria-labelledby="checklist-h" style="padding-bottom:var(--section)">
+    <div class="used-head">
+      <h2 id="checklist-h" tabindex="-1">Inspection checklist</h2>
+      <fieldset class="seg" id="used-device">
+        <legend class="sr">Device you're buying</legend>
+        <label><input type="radio" name="udev" value="phone" checked><span>Phone</span></label>
+        <label><input type="radio" name="udev" value="tablet"><span>Tablet</span></label>
+        <label><input type="radio" name="udev" value="laptop"><span>Laptop</span></label>
+      </fieldset>
+    </div>
+    <div class="used">
+      <div id="checklist"></div>
+      <aside class="used-side" aria-label="Summary">
+        <div class="panel summary" id="used-summary"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt" id="repair" aria-labelledby="repair-h">
+    <div class="wrap wide">
+      <div class="shead reveal">
+        <h2 id="repair-h">Repair or replace?</h2>
+        <p>Got a repair quote? Put in a few numbers and get a suggestion, with the reasons in plain words.</p>
+      </div>
+      <div class="calc reveal">
+        <form class="calc-form" id="calc-form" novalidate>
+          <label class="field">Device
+            <select name="type">
+              <option value="phone">Phone</option>
+              <option value="tablet">Tablet</option>
+              <option value="laptop">Laptop</option>
+            </select>
+          </label>
+          <label class="field">Age in years
+            <input name="age" type="number" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 3">
+          </label>
+          <label class="field">Original price <span class="hint">What it cost new</span>
+            <input name="price" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 700">
+          </label>
+          <label class="field">Repair quote <span class="hint">The total, parts and labour</span>
+            <input name="quote" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 180">
+          </label>
+          <label class="field full">What a similar replacement costs today <span class="hint">Optional, but fairer than the original price. Ideally a refurbished one. Use the same currency for every price.</span>
+            <input name="replace" type="number" min="0" step="any" inputmode="decimal">
+          </label>
+          <label class="field full">What's wrong
+            <select name="problem">
+              <option value="battery">Battery doesn't last, or health under 80%</option>
+              <option value="swollen">Battery swollen, or case or screen bulging</option>
+              <option value="screen">Cracked screen, loose port or worn keyboard</option>
+              <option value="board">Main board fault (no power, no Wi-Fi, a dead chip)</option>
+              <option value="liquid">Liquid spill or water damage</option>
+              <option value="slow">Works, but feels slow</option>
+              <option value="multiple">Two or more separate faults</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <fieldset class="full">
+            <legend>Does it still get security updates?</legend>
+            <div class="answer">
+              <label><input type="radio" name="updates" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="updates" value="no"><span>No, or ending within a year</span></label>
+            </div>
+            <p class="small mute" style="margin:8px 0 0">Not sure? Search for your model and "end of support" on the maker's own website.</p>
+          </fieldset>
+          <div class="full"><button class="btn btn-accent" type="submit">Get a suggestion</button></div>
+        </form>
+        <div class="calc-out" id="calc-out" aria-live="polite">
+          <div class="result">
+            <span class="kind">Our suggestion</span>
+            <h3>Fill in the form</h3>
+            <p class="mute" style="margin:0">You'll see whether repairing looks worth it, and why.</p>
+          </div>
+        </div>
+      </div>
+      <details class="more">
+        <summary>Repairs that are usually worth it, and ones that usually aren't</summary>
+        <div class="value-lists">
+          <div><h3>Usually good value</h3><ul id="good-value"></ul></div>
+          <div><h3>Usually poor value</h3><ul id="poor-value"></ul></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>About these rules</summary>
+        <p id="rules-notes" class="mute" style="max-width:48em"></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html" aria-current="page">Buying used</a></li>
+          <li><a href="photo.html">Photo diagnosis</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="faq.html">Questions people ask</a></li>
+          <li><a href="support.html">Ask a technician</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>
