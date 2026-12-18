@@ -1,0 +1,275 @@
+/* =====================================================================
+   Device check: motion
+   ---------------------------------------------------------------------
+   Scroll-linked and interactive effects, layered on top of styles.css.
+
+   House rules for everything in this file:
+     - Only transform, opacity, filter (blur) and stroke-dashoffset are
+       animated, so nothing here triggers layout while it moves.
+     - Content is never hidden unless a script has switched the effect
+       on (a class it adds: .js, .can-reveal, .is-live, .is-armed,
+       .is-entering). With JavaScript off, every page reads as normal.
+     - Entrance animations sit inside prefers-reduced-motion:
+       no-preference, and the scripts skip their effects under reduce,
+       so reduced motion gets the finished state with no movement.
+     - One easing for things arriving (--ease-out, a soft deceleration)
+       and the existing --ease for small UI feedback.
+
+   Sections:
+     1  Tokens and smooth scrolling
+     2  Scroll reveals (blur and rise, staggered)
+     3  Global nav: frosted bar after scrolling
+     4  Press feedback on buttons, chips and links
+     5  Page entrance (page headers, guide articles, support chat)
+     6  Home hero: entrance, device morph, tick draw-in, pointer tilt
+     7  Home "How it works": the pinned scroll story
+     8  Home "What it can check": hover and press
+     9  Home facts: ring draw-in and drift
+    10  Checks page: tiles lift and cascade in
+    11  Reduced motion safety net
+   ===================================================================== */
+
+/* ---------- 1. Tokens and smooth scrolling ---------- */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --t-reveal: 500ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Shared keyframes. Only "from" is given, so each ends on the element's own styles. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } }
+@keyframes art-in { from { opacity: 0; transform: scale(.94); filter: blur(8px); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+
+/* ---------- 2. Scroll reveals ----------
+   site.js adds .can-reveal to <html> only when it can watch scrolling
+   and motion is allowed, then adds .in as each element arrives. --d is
+   the stagger delay it gives neighbours, removed once played. */
+.can-reveal .reveal {
+  transition:
+    opacity var(--t-reveal) var(--ease-out) var(--d, 0ms),
+    transform 650ms var(--ease-out) var(--d, 0ms),
+    filter var(--t-reveal) var(--ease-out) var(--d, 0ms);
+}
+.can-reveal .reveal:not(.in) { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+
+/* ---------- 3. Global nav ----------
+   At the very top the nav has no bar and no line, so it sits on the
+   page. After 8px of scrolling (site.js adds .is-scrolled) the frosted
+   bar fades in behind it, a hairline appears and the brand mark
+   tightens. The bar lives on ::before so only its opacity animates.
+   Without JavaScript the bar from styles.css is always shown. */
+.js .gnav {
+  background: none;
+  border-bottom-color: transparent;
+  transition: border-color 300ms var(--ease);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .js .gnav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.js .gnav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--nav-solid); opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .js .gnav::before { background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+}
+.js .gnav.is-scrolled, .js .gnav.open { border-bottom-color: color-mix(in srgb, var(--line) 60%, transparent); }
+.js .gnav.is-scrolled::before, .js .gnav.open::before { opacity: 1; }
+.brand svg { transition: transform 300ms var(--ease-out); }
+.js .gnav.is-scrolled .brand svg { transform: scale(.88); }
+
+/* ---------- 4. Press feedback ----------
+   Everything you can press gives a little under your finger (.btn
+   already scales to .98 in styles.css). */
+.symptoms a, .jump a, .seg span, .answer span {
+  transition: background-color var(--t-fast) var(--ease), color var(--t-mid) var(--ease), transform var(--t-fast) var(--ease);
+}
+.symptoms a:active, .seg label:active span, .answer label:active span { transform: scale(.96); }
+.jump a:active { transform: scale(.985); }
+.more-link { display: inline-block; transition: transform var(--t-fast) var(--ease); }
+.more-link:active { transform: scale(.97); }
+/* The chevron after "more" links slides out a touch on hover */
+.more-link::after, .jump b::after { display: inline-block; transition: transform 250ms var(--ease-out); }
+@media (hover: hover) {
+  .more-link:hover::after, .jump a:hover b::after { transform: translateX(3px); }
+}
+
+/* ---------- 5. Page entrance ----------
+   The heading block at the top of each page rises in once, line by
+   line. A guide article does the same each time one is opened (it goes
+   from display:none to shown, which restarts the animation), and the
+   example chat on the support page plays its three messages in turn. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .phead > * { animation: rise-in 600ms var(--ease-out) both; }
+  .js .phead > :nth-child(2) { animation-delay: 90ms; }
+  .js .phead > :nth-child(3) { animation-delay: 180ms; }
+  .js .g-article:not([hidden]) { animation: rise-in 500ms var(--ease-out) both; }
+
+  .js .chat-log .bubble { animation: bubble-in 450ms var(--ease-out) both; transform-origin: 0 100%; }
+  .js .chat-log .bubble.you { transform-origin: 100% 100%; }
+  .js .chat-log .bubble:nth-of-type(2) { animation-delay: 300ms; }
+  .js .chat-log .bubble:nth-of-type(3) { animation-delay: 1000ms; }
+  .js .chat-log .bubble:nth-of-type(4) { animation-delay: 1700ms; }
+}
+
+/* ---------- 6. Home hero ----------
+   Entrance: the two headline lines, the lead, each part of the tool and
+   the "other ways in" row rise in turn over about half a second, and
+   the drawing settles in out of a soft blur. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1 .ln { display: inline-block; animation: rise-in 600ms var(--ease-out) both; }
+  .js .hero h1 .ln + .ln { animation-delay: 90ms; }
+  .js .hero .lead { animation: rise-in 600ms var(--ease-out) 170ms both; }
+  .js .hero .tool > * { animation: rise-in 600ms var(--ease-out) 240ms both; }
+  .js .hero .tool > :nth-child(2) { animation-delay: 300ms; }
+  .js .hero .tool > :nth-child(3) { animation-delay: 360ms; }
+  .js .hero .jump { animation: rise-in 600ms var(--ease-out) 420ms both; }
+  /* "backwards" only: once played, home.js's pointer tilt owns transform */
+  .js .hero-tilt { animation: art-in 900ms var(--ease-out) 120ms backwards; }
+}
+
+/* Two layers: .hero-art settles as you scroll, .hero-tilt follows the pointer. */
+.hero-tilt { position: absolute; inset: 0; }
+
+/* Device morph: the old drawing shrinks, sinks and blurs out while the
+   new one grows into place. */
+.hero-art .art {
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 600ms var(--ease-out),
+    filter 450ms var(--ease-out);
+}
+.hero-art .art:not(.on) { transform: scale(.92) translateY(10px); filter: blur(6px); }
+
+/* Tick draw-in. home.js sets pathLength="1" on each tick and cross and
+   adds .is-live; then .drawn on the shown drawing draws them one by one
+   (--i is each mark's order). The ring sweeps round to its value (--f).
+   Leaving .drawn resets instantly, out of sight. */
+.hero-art.is-live .art .tick,
+.hero-art.is-live .art .cross { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: 0; }
+.hero-art.is-live .art.drawn .tick,
+.hero-art.is-live .art.drawn .cross {
+  stroke-dashoffset: 0; opacity: 1;
+  transition:
+    stroke-dashoffset 380ms var(--ease-out) calc(var(--i, 0) * 70ms + 150ms),
+    opacity 1ms linear calc(var(--i, 0) * 70ms + 150ms);
+}
+.hero-art.is-live .art .ring { stroke-dashoffset: var(--f, 1); opacity: 0; }
+.hero-art.is-live .art.drawn .ring {
+  stroke-dashoffset: 0; opacity: 1;
+  transition: stroke-dashoffset 900ms var(--ease-out) 80ms, opacity 1ms linear 80ms;
+}
+
+/* ---------- 7. How it works: the pinned scroll story ----------
+   styles.css pins the drawing and sizes it to the window. home.js adds
+   .is-live, picks the active step from the scroll position and switches
+   rows on (.is-on) as you move through it:
+     step 1  check rows appear and their ticks draw in, one cross in red,
+             and the ring fills with each passing check
+     step 2  question bubbles and answer pills appear in turn
+     step 3  each numbered step fills, and the bar at the bottom grows
+             with the scroll itself */
+.how.is-live .how-fig .state {
+  transform-box: fill-box; transform-origin: 50% 50%;
+  transform: translateY(12px) scale(.97);
+  transition: opacity 350ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.how.is-live .how-fig .state.on { transform: none; }
+.how.is-live .how-step { transition: opacity 400ms var(--ease-out); }
+.how-num { transition: color 300ms var(--ease); }
+.how.is-live .how-step.on .how-num { color: var(--accent); }
+
+/* Rows that appear (steps 1 and 2) */
+.how.is-live .how-fig .row {
+  opacity: 0; transform: translateY(8px);
+  transform-box: fill-box;
+  transition: opacity 300ms var(--ease-out), transform 450ms var(--ease-out);
+}
+.how.is-live .how-fig .row.is-on { opacity: 1; transform: none; }
+.how.is-live .how-fig .row .tick,
+.how.is-live .how-fig .row .cross { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; transition: none; }
+.how.is-live .how-fig .row.is-on .tick,
+.how.is-live .how-fig .row.is-on .cross { stroke-dashoffset: 0; transition: stroke-dashoffset 380ms var(--ease-out) 120ms; }
+.how.is-live .how-fig .row.is-on .cross.c2 { transition-delay: 300ms; }
+.how.is-live .how-fig .ring { transition: stroke-dashoffset 500ms var(--ease-out), opacity 150ms linear; }
+
+/* Rows that fill (step 3): the number dot pops in and the first line darkens left to right */
+.how.is-live .how-fig .srow .numdot {
+  transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0);
+  transition: transform 380ms var(--ease-out);
+}
+.how.is-live .how-fig .srow .on-acc { opacity: 0; transition: opacity 200ms var(--ease-out) 120ms; }
+.how.is-live .how-fig .srow .fill { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: 0; transition: none; }
+.how.is-live .how-fig .srow.is-on .numdot { transform: none; }
+.how.is-live .how-fig .srow.is-on .on-acc { opacity: 1; }
+.how.is-live .how-fig .srow.is-on .fill {
+  stroke-dashoffset: 0; opacity: 1;
+  transition: stroke-dashoffset 500ms var(--ease-out) 100ms, opacity 1ms linear 100ms;
+}
+.how.is-live .how-fig .prog { stroke-dasharray: 1 2; transition: stroke-dashoffset 120ms linear, opacity 100ms linear; }
+
+/* Progressive enhancement: where scroll timelines exist, the step text
+   also eases up a little as it passes through the window. The JS above
+   does the real work everywhere, so browsers without this lose nothing. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 835px) {
+    .js .how-step > * { animation: step-drift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes step-drift { from { transform: translateY(24px); } }
+
+/* ---------- 8. What it can check ----------
+   The list cascades in (site.js, [data-stagger]). On hover the icon
+   nudges forward and an underline slides in under the name; pressing
+   gives a little. */
+.can-check a { transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.can-check a:active { transform: scale(.98); }
+.can-check svg { transition: transform 350ms var(--ease-out), color var(--t-fast) var(--ease); }
+.can-check a span { position: relative; }
+.can-check a span::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 350ms var(--ease-out);
+}
+.can-check a:focus-visible span::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .can-check a:hover svg { transform: translateX(3px) scale(1.08); }
+  .can-check a:hover span::after { transform: scaleX(1); }
+}
+
+/* ---------- 9. Facts ----------
+   home.js counts the big number up once and adds .is-in to draw the
+   ring round to 83%. The ring's slow drift with scroll (at most 40px)
+   is an inline transform, also from home.js. */
+.js .fact-ring.is-armed .v { stroke-dashoffset: 83.01; opacity: 0; }
+.js .fact-ring.is-armed.is-in .v {
+  stroke-dashoffset: 0; opacity: 1;
+  transition: stroke-dashoffset 1200ms var(--ease-out), opacity 1ms linear;
+}
+
+/* ---------- 10. Checks page ----------
+   Tiles lift a little under the pointer (the spotlight that follows it
+   is in styles.css), and the set cascades in when first drawn or
+   filtered (checks.js calls staggerIn, which adds .is-entering and --i). */
+.test { transition: transform 350ms var(--ease-out); }
+@media (hover: hover) {
+  .test:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-entering > * { animation: rise-in 450ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+}
+
+/* ---------- 11. Reduced motion safety net ----------
+   styles.css already cuts every transition and animation to nearly
+   nothing under reduce. These make sure no start state is left behind
+   if a class was added before the preference changed. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .can-reveal .reveal:not(.in) { opacity: 1; transform: none; filter: none; }
+  .hero-art .art:not(.on) { filter: none; }
+  .test:hover { transform: none; }
+}
