@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Device check Plus | Device check</title>
+<meta name="description" content="Device check Plus adds technician video sessions, AI photo diagnosis without an API key and member prices on parts. The free tools stay free. Demo only: no payment is taken.">
+<meta name="claude:search" content="The Device check Plus membership page: a calm centred hero with a blue plus mark, demo pricing, three large perk tiles with line icons (technicians, AI photo diagnosis, parts), a Free and Plus comparison table, a demo switch with plain fine print, a short note on why a membership, and an FAQ.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Device check Plus | Device check">
+<meta property="og:description" content="Device check Plus adds technician video sessions, AI photo diagnosis without an API key and member prices on parts. The free tools stay free. Demo only: no payment is taken.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/plus.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/plus.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="shop.html">Parts</a></li>
+      <li><a href="support.html">Technicians</a></li>
+      <li><a href="photo.html">AI diagnosis</a></li>
+      <li class="gnav-plus"><a class="nav-plus" href="plus.html" aria-current="page">Get Plus</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<main id="main" tabindex="-1" class="pl">
+  <section class="pl-hero" aria-labelledby="pl-h">
+    <div class="wrap">
+      <p class="pl-mark" aria-hidden="true"><span class="plus-mark">+</span></p>
+      <h1 id="pl-h">Device check Plus</h1>
+      <p class="lead pl-lead">Help from a real repair technician, an AI read on your photos, and cheaper parts, so you can fix it yourself.</p>
+      <p class="pl-price"><span data-plus-price>$4.99 a month, or $2.99 for students</span> <span class="demo-badge">Demo pricing</span></p>
+      <div class="pl-cta">
+        <button class="btn btn-accent" type="button" data-plus-show="guest" data-plan-join data-focus="#pl-on">Start the free demo</button>
+        <p class="pl-on" id="pl-on" tabindex="-1" data-plus-show="member" hidden><span class="plus-mark" aria-hidden="true">+</span> You're on the Plus demo</p>
+        <a class="btn btn-line" href="#compare">Compare Free and Plus</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="perks-h">
+    <div class="wrap wide">
+      <div class="shead reveal">
+        <h2 id="perks-h">What Plus adds</h2>
+        <p>Three things that cost real money to run. Everything else stays free.</p>
+      </div>
+      <ul class="pl-perks" data-stagger>
+        <li>
+          <a class="pl-perk" href="support.html" data-perk="tech">
+            <svg class="pl-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="12" r="5"/><path d="M7 27c.8-4.6 4.4-7.5 9-7.5s8.2 2.9 9 7.5"/><path d="M8.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"/><rect x="6.5" y="12" width="3" height="5" rx="1.5"/><rect x="22.5" y="12" width="3" height="5" rx="1.5"/><path d="M24 17c0 2-1.6 3.2-4 3.2"/></svg>
+            <h3 data-perk-title>Technician sessions</h3>
+            <p data-perk-body>Two video sessions a month with a repair technician who walks you through the fix.</p>
+            <span class="more-link">Meet the technicians</span>
+          </a>
+        </li>
+        <li>
+          <a class="pl-perk" href="photo.html" data-perk="ai">
+            <svg class="pl-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 10h4.5l2.2-3h8.6l2.2 3H27v14H5z"/><circle cx="15" cy="16.5" r="4.2"/><path d="M18.2 19.7L22 23.5"/></svg>
+            <h3 data-perk-title>AI photo diagnosis</h3>
+            <p data-perk-body>Send a photo or a screenshot and get a plain-English read on what is wrong. No API key needed.</p>
+            <span class="more-link">Try a diagnosis</span>
+          </a>
+        </li>
+        <li>
+          <a class="pl-perk" href="shop.html" data-perk="parts">
+            <svg class="pl-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M17 5h9v9L14.5 25.5a2 2 0 0 1-2.8 0l-6.2-6.2a2 2 0 0 1 0-2.8z"/><circle cx="21.5" cy="9.5" r="1.6"/><path d="M11.5 16.5l4 4"/></svg>
+            <h3 data-perk-title>15% off parts</h3>
+            <p data-perk-body>Member prices on every part and tool in the shop.</p>
+            <span class="more-link">Browse parts</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <div class="shead reveal">
+        <h2 id="compare-h">Free and Plus, side by side</h2>
+        <p>The tools you already use don't change. Plus adds people and hosted AI on top.</p>
+      </div>
+      <div class="pl-table-wrap reveal" role="region" aria-labelledby="compare-cap" tabindex="0">
+        <table class="pl-table">
+          <caption id="compare-cap" class="sr">What Device check Free and Device check Plus include</caption>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col" class="pl-col-plus"><span class="plus-mark" aria-hidden="true">+</span> Plus</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Hardware checks</th><td><span class="pl-yes" role="img" aria-label="Included"></span></td><td class="pl-col-plus"><span class="pl-yes" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Troubleshooter</th><td><span class="pl-yes" role="img" aria-label="Included"></span></td><td class="pl-col-plus"><span class="pl-yes" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Repair guides</th><td><span class="pl-yes" role="img" aria-label="Included"></span></td><td class="pl-col-plus"><span class="pl-yes" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Buying-used checklist</th><td><span class="pl-yes" role="img" aria-label="Included"></span></td><td class="pl-col-plus"><span class="pl-yes" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">AI diagnosis with your own API key</th><td><span class="pl-yes" role="img" aria-label="Included"></span></td><td class="pl-col-plus"><span class="pl-yes" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">AI diagnosis with no key</th><td><span class="pl-no" role="img" aria-label="Not included"></span></td><td class="pl-col-plus"><span class="pl-yes" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Technician video sessions</th><td><span class="pl-no" role="img" aria-label="Not included"></span></td><td class="pl-col-plus"><b data-plus-sessions>2 a month</b></td></tr>
+            <tr><th scope="row">Member price on parts</th><td><span class="pl-no" role="img" aria-label="Not included"></span></td><td class="pl-col-plus"><b data-plus-discount>15% off</b></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Price</th><td>Free</td><td class="pl-col-plus"><b data-plus-month>$4.99 a month</b></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="pl-note">Plus prices are demo pricing. Students would pay <span data-plus-student>$2.99</span> a month.</p>
+    </div>
+  </section>
+
+  <section class="section" id="membership" aria-labelledby="mem-h">
+    <div class="wrap">
+      <div class="pl-mem reveal">
+        <div data-plus-show="guest">
+          <h2 id="mem-h" class="pl-mem-h" tabindex="-1">Try Plus on this device</h2>
+          <p class="pl-mem-p">Turn on the demo to open technician sessions, AI diagnosis without a key and member prices across the site. You can end it whenever you like.</p>
+          <button class="btn btn-accent pl-big" type="button" data-plan-join data-focus="#mem-on-h">Start the free demo</button>
+        </div>
+        <div data-plus-show="member" hidden>
+          <h2 class="pl-mem-h" id="mem-on-h" tabindex="-1"><span class="plus-mark" aria-hidden="true">+</span> <span data-plan-status>You're on the Plus demo</span></h2>
+          <p class="pl-mem-p">Technician sessions, AI diagnosis without a key and member prices in the parts shop are on. <a href="support.html">Book a session</a>, <a href="photo.html">diagnose a photo</a> or <a href="shop.html">browse parts</a>.</p>
+          <button class="btn btn-line pl-big" type="button" data-plan-leave data-focus="#mem-h">End demo</button>
+        </div>
+        <p class="pl-fine">This is a demo for judges and testers. Turning it on only saves a setting in this browser. No payment is taken, no account is made, and nothing is sent anywhere.</p>
+        <p class="sr" role="status" aria-live="polite" data-plan-live></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="why-h">
+    <div class="wrap wide pl-why">
+      <div class="reveal">
+        <h2 id="why-h">Why a membership</h2>
+        <p class="lead">So the free tools can stay free.</p>
+      </div>
+      <ul class="pl-why-list">
+        <li class="reveal">
+          <h3>The free tools stay free, for good</h3>
+          <p>Hardware checks, the troubleshooter, the repair guides and the buying-used checklist run in your browser and cost almost nothing to serve. They will never move behind Plus.</p>
+        </li>
+        <li class="reveal">
+          <h3>Plus pays for what costs money</h3>
+          <p>A technician's time and a hosted AI model both have a real cost for every session. Members cover that, instead of ads or selling data.</p>
+        </li>
+        <li class="reveal">
+          <h3>A phone kept is a phone not made</h3>
+          <p>Most of a smartphone's carbon footprint comes from making it, so extending its lifetime is the single biggest factor that could cut it. Making smartphones in the EU last one year longer would save an estimated 2.1 million tonnes of CO2 a year by 2030, about the same as taking over a million cars off the road.</p>
+          <p class="src">Sources: <a href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2022/environmental-impact-smartphones.html">Deloitte TMT Predictions 2022</a>; <a href="https://eeb.org/wp-content/uploads/2019/09/Coolproducts-briefing.pdf">European Environmental Bureau, Coolproducts briefing, 2019</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pfaq-h">
+    <div class="wrap pl-faq-wrap">
+      <h2 id="pfaq-h" class="reveal">Questions about Plus</h2>
+      <div class="faq">
+        <details>
+          <summary>Is it really free in the demo?</summary>
+          <div class="a"><p>Yes. The demo is a switch in this browser and nothing else. There's no card to enter, no account to make and no trial that turns into a charge. The prices on this page show what Plus would cost at a real launch.</p></div>
+        </details>
+        <details>
+          <summary>What happens to the free tools?</summary>
+          <div class="a"><p>Nothing. The hardware checks, troubleshooter, repair guides and buying-used checklist stay free for everyone, with or without Plus. You can still use AI diagnosis for free with your own API key.</p></div>
+        </details>
+        <details>
+          <summary>Can students get a discount?</summary>
+          <div class="a"><p>Yes. At launch, students would pay <span data-plus-student>$2.99</span> a month instead of <span data-plus-month-plain>$4.99</span>, with the same perks.</p></div>
+        </details>
+        <details>
+          <summary>Can I cancel?</summary>
+          <div class="a"><p>Any time. In this demo, "End demo" above switches Plus off straight away and removes the setting from this browser. A real membership would work the same way: no notice period and no questions.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html">Buying used</a></li>
+          <li><a href="shop.html">Parts shop</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="plus.html" aria-current="page">Device check Plus</a></li>
+          <li><a href="support.html">Technicians</a></li>
+          <li><a href="photo.html">AI diagnosis</a></li>
+          <li><a href="faq.html">Questions people ask</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="credits.html">Photo credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

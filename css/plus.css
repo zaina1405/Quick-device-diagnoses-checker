@@ -1,0 +1,156 @@
+/* =====================================================================
+   Device check Plus: the membership page (plus.html) and the
+   "Go further with Plus" band on the home page (index.html).
+   Shared Plus pieces (.plus-mark, .demo-badge, .gate, [data-plus-show])
+   live in styles.css; everything here is page-specific and uses only
+   the design tokens, so light and dark both come for free.
+   ===================================================================== */
+
+/* ---------- Hero ---------- */
+.pl-hero { text-align: center; padding-block: clamp(48px, 8vw, 120px) clamp(32px, 5vw, 72px); }
+.pl-mark { margin: 0 0 var(--s4); }
+.pl-mark .plus-mark { font-size: clamp(30px, 3vw + 18px, 44px); }
+.pl-hero h1 { font-size: var(--fs-hero); letter-spacing: -.035em; line-height: 1.05; margin: 0 auto var(--s4); }
+.pl-lead { margin: 0 auto var(--s5); max-width: 30em; }
+.pl-price { margin: 0 0 var(--s5); color: var(--ink); font-size: 17px; font-weight: 500; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; }
+.pl-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
+.pl-on {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; min-height: 44px;
+  padding: 0 var(--s4); border-radius: var(--r-pill);
+  background: var(--paper-2); color: var(--ink); font-weight: 600;
+}
+.pl-on[hidden] { display: none; }
+.pl-on:focus { outline: none; }
+.pl-on:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pl-hero .wrap > * { animation: rise-in 600ms var(--ease-out) both; }
+  .js .pl-hero .wrap > :nth-child(2) { animation-delay: 70ms; }
+  .js .pl-hero .wrap > :nth-child(3) { animation-delay: 140ms; }
+  .js .pl-hero .wrap > :nth-child(4) { animation-delay: 210ms; }
+  .js .pl-hero .wrap > :nth-child(5) { animation-delay: 280ms; }
+}
+
+/* ---------- Perk tiles ---------- */
+.pl-perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.pl-perks li { margin: 0; display: flex; }
+.pl-perk {
+  display: flex; flex-direction: column; gap: var(--s3); width: 100%;
+  padding: clamp(24px, 3vw, 40px); border-radius: var(--r-tile);
+  background: var(--paper-2); color: var(--ink); text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), transform 350ms var(--ease-out);
+}
+.pl-perk:hover { color: var(--ink); background: var(--paper-3); }
+.pl-perk:active { transform: scale(.985); }
+.pl-perk h3 { margin: var(--s2) 0 0; font-size: clamp(22px, 1vw + 16px, 28px); letter-spacing: -.02em; line-height: 1.15; }
+.pl-perk p { margin: 0; color: var(--ink-2); font-size: 17px; line-height: 1.45; }
+.pl-perk .more-link { margin-top: auto; padding-top: var(--s3); color: var(--accent); }
+@media (hover: hover) {
+  .pl-perk:hover { transform: translateY(-3px); }
+  .pl-perk:hover .more-link { text-decoration: underline; }
+  .pl-perk:hover .more-link::after { transform: translateX(3px); }
+}
+.pl-ico {
+  width: 44px; height: 44px; flex: none; color: var(--accent);
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (max-width: 834px) { .pl-perks { grid-template-columns: 1fr; } }
+
+/* ---------- Comparison table ---------- */
+.pl-table-wrap { overflow-x: auto; border-radius: var(--r-tile); background: var(--paper); border: 1px solid var(--line-soft); }
+.pl-table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pl-table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.pl-table th, .pl-table td { padding: 14px clamp(12px, 2vw, 24px); border-bottom: 1px solid var(--line-soft); text-align: center; vertical-align: middle; }
+.pl-table thead th { font-size: 15px; font-weight: 600; color: var(--ink-2); padding-block: 18px; }
+.pl-table thead th:first-child { text-align: left; }
+.pl-table thead .pl-col-plus { color: var(--accent); white-space: nowrap; }
+.pl-table thead .plus-mark { font-size: 13px; margin-right: 2px; vertical-align: 1px; }
+.pl-table tbody th, .pl-table tfoot th { text-align: left; font-weight: 500; color: var(--ink); }
+.pl-table td { width: 22%; color: var(--ink-2); }
+.pl-table td b { color: var(--ink); font-weight: 600; }
+.pl-table .pl-col-plus { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.pl-table tfoot th, .pl-table tfoot td { border-bottom: 0; font-weight: 600; }
+.pl-table tfoot td { color: var(--ink); }
+.pl-yes, .pl-no { display: inline-block; width: 22px; height: 22px; vertical-align: middle; }
+/* A filled circle with a tick drawn from two borders, so it follows the theme colours */
+.pl-yes { position: relative; border-radius: 50%; background: var(--accent); }
+.pl-yes::after {
+  content: ""; position: absolute; left: 7.5px; top: 4.5px; width: 6px; height: 11px;
+  border: solid var(--on-accent); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg);
+}
+.pl-no { position: relative; }
+.pl-no::after { content: ""; position: absolute; left: 5px; right: 5px; top: 10px; height: 2px; border-radius: 2px; background: var(--ink-3); }
+.pl-note { margin: var(--s4) 0 0; font-size: var(--fs-small); color: var(--ink-3); }
+@media (max-width: 600px) {
+  .pl-table { font-size: 15px; }
+  .pl-table th, .pl-table td { padding: 12px 10px; }
+  .pl-table td { width: 24%; }
+  .pl-table thead th { font-size: 14px; }
+}
+
+/* ---------- Membership switch ---------- */
+.pl-mem {
+  max-width: 720px; margin-inline: auto; text-align: center;
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px);
+  border-radius: var(--r-tile); border: 1px solid var(--line); background: var(--paper);
+}
+.pl-mem-h { font-size: var(--fs-h2); letter-spacing: -.025em; margin: 0 0 var(--s3); }
+#mem-on-h { font-size: clamp(24px, 1vw + 18px, 30px); line-height: 1.2; }
+.pl-mem-h .plus-mark { font-size: .7em; vertical-align: .12em; margin-right: 4px; }
+.pl-mem-h:focus { outline: none; }
+.pl-mem-h:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.pl-mem-p { margin: 0 auto var(--s5); color: var(--ink-2); max-width: 34em; }
+.pl-big { min-height: 52px; padding: 12px 32px; font-size: 19px; }
+.pl-fine { margin: var(--s5) auto 0; max-width: 36em; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+/* ---------- Why a membership ---------- */
+.pl-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s7); align-items: start; }
+.pl-why .lead { margin: 0; }
+.pl-why-list { list-style: none; margin: 0; padding: 0; }
+.pl-why-list li { margin: 0; padding: var(--s5) 0; border-top: 1px solid var(--line); }
+.pl-why-list li:last-child { border-bottom: 1px solid var(--line); }
+.pl-why-list h3 { font-size: var(--fs-h3); letter-spacing: -.015em; margin: 0 0 var(--s2); }
+.pl-why-list p { margin: 0 0 var(--s2); color: var(--ink-2); }
+.pl-why-list .src { margin-top: var(--s3); }
+.pl-why-list .src a { color: var(--ink-3); }
+.pl-why-list .src a:hover { color: var(--accent); }
+@media (max-width: 860px) { .pl-why { grid-template-columns: 1fr; gap: var(--s5); } }
+
+/* ---------- FAQ (uses the .faq accordion from styles.css) ---------- */
+.pl-faq-wrap { max-width: 820px; }
+.pl-faq-wrap h2 { margin-bottom: var(--s5); }
+
+/* =====================================================================
+   Home page: "Go further with Plus"
+   A contained band in an ordinary section, so it sits between the
+   white "What it can check" section and the grey iPhone note without
+   two grey sections running together.
+   ===================================================================== */
+.home-plus { background: var(--paper-2); border-radius: var(--r-tile); padding: clamp(24px, 4vw, 56px); }
+.home-plus .shead { margin-bottom: var(--s5); }
+.home-plus-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--s2); font-size: 14px; font-weight: 600; color: var(--accent); }
+.home-plus-perks { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.home-plus-perks li { margin: 0; display: flex; }
+.home-plus-perks a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px var(--s3); width: 100%;
+  padding: var(--s4) var(--s5); border-radius: var(--r-panel); background: var(--paper);
+  color: var(--ink); text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.home-plus-perks a:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 70%, var(--paper-3)); }
+.home-plus-perks a:active { transform: scale(.985); }
+.home-plus-perks .pl-ico { width: 28px; height: 28px; grid-row: span 2; margin-top: 1px; }
+.home-plus-perks b { font-weight: 600; }
+.home-plus-perks b::after { content: " \203A"; color: var(--accent); }
+.home-plus-perks span { font-size: var(--fs-small); color: var(--ink-3); line-height: 1.35; }
+.home-plus-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.home-plus-foot p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.home-plus-foot[hidden] { display: none; }
+@media (max-width: 834px) { .home-plus-perks { grid-template-columns: 1fr; } }
+
+/* Forced colours (Windows high contrast): keep the ticks and dashes visible */
+@media (forced-colors: active) {
+  .pl-yes, .pl-no::after { forced-color-adjust: none; background: CanvasText; }
+  .pl-yes::after { border-color: Canvas; }
+  .pl-perk, .home-plus-perks a, .pl-mem { border: 1px solid CanvasText; }
+}

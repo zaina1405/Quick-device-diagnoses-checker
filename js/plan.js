@@ -29,7 +29,7 @@ export const PLUS = {
   sessionsPerMonth: 2,         // technician video sessions included
   perks: [
     { id: 'tech', title: 'Technician sessions', body: 'Two video sessions a month with a repair technician who walks you through the fix.' },
-    { id: 'ai', title: 'AI photo diagnosis', body: 'Send a photo or a screenshot and get a plain-English read on what is wrong. No API key needed.' },
+    { id: 'ai', title: 'AI diagnosis', body: 'Send a photo or a screenshot and get a plain-English read on what is wrong. No API key needed.' },
     { id: 'parts', title: '15% off parts', body: 'Member prices on every part and tool in the shop.' },
   ],
 };
