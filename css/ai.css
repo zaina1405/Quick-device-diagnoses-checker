@@ -1,0 +1,68 @@
+/* =====================================================================
+   Device check: AI diagnosis (photo.html only)
+   ---------------------------------------------------------------------
+   Layered on styles.css and motion.css. Reuses the shared tokens and the
+   .gate, .demo-note, .demo-badge, .plus-mark, .callout, .field and
+   .ai-form classes; only what's new to this page lives here.
+   ===================================================================== */
+
+/* The small "+ Plus" tag beside the page heading */
+.plus-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  vertical-align: middle; margin-left: 6px;
+  font: 600 14px/1 var(--sans); letter-spacing: 0; color: var(--accent);
+  padding: 6px 12px 6px 6px; border-radius: var(--r-pill);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  white-space: nowrap;
+}
+.plus-tag .plus-mark { font-size: 13px; }
+
+/* Member panel */
+.ai-panel h2 { font-size: var(--fs-h3); margin: var(--s5) 0 var(--s2); letter-spacing: -.01em; }
+.ai-panel h2:focus { outline: none; }
+.ai-panel h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.ai-demo-mode p { margin: 0 0 var(--s2); }
+.ai-demo-mode .demo-badge { margin-right: 4px; }
+.ai-form .row .btn { flex: 0 1 auto; }
+
+/* Results */
+.ai-out:empty { display: none; }
+.ai-out > :first-child { margin-top: 0; }
+.ai-sample-banner {
+  margin: 0 0 var(--s3); padding: var(--s3) var(--s4);
+  background: var(--warn-bg); color: var(--ink); border-radius: var(--r-panel);
+  font-size: 15px; font-weight: 500;
+}
+.ai-sample-banner .demo-badge { background: var(--paper); margin-right: 4px; vertical-align: 1px; }
+.ai-answer { padding: var(--s2) 18px var(--s4); }
+.ai-answer h3 { font-size: 17px; margin: var(--s4) 0 var(--s2); }
+.ai-answer ol { padding-left: 1.4em; margin: 0; }
+.ai-answer li { margin: 0 0 var(--s2); color: var(--ink-2); }
+.ai-answer li p { margin: 0; }
+.ai-answer li strong { color: var(--ink); }
+.ai-summary { font-size: 17px; color: var(--ink); margin: var(--s3) 0 0; }
+.ai-conf {
+  display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600; vertical-align: 1px; white-space: nowrap;
+  background: var(--paper-3); color: var(--ink-2);
+}
+.ai-conf.c-high { background: var(--ok-bg); color: var(--ok); }
+.ai-conf.c-low { color: var(--ink-3); }
+.ai-pro {
+  margin: var(--s4) 0 0; padding: var(--s3) var(--s4);
+  background: var(--warn-bg); border-radius: var(--r-panel); font-size: 15px; color: var(--ink);
+}
+.ai-fine { margin: var(--s3) 0; }
+
+/* Bring your own key, collapsed below the gate or the member panel */
+.ai-byok-wrap { margin-top: var(--s6); }
+.ai-byok > summary { font-size: 17px; }
+.ai-byok-in { padding-bottom: var(--s2); }
+.ai-byok-intro { color: var(--ink-2); font-size: 15px; margin: var(--s2) 0; }
+
+@media (max-width: 420px) {
+  .ai-form .row .btn { width: 100%; }
+  .plus-tag { margin-left: 2px; }
+}
+.ai-panel .demo-note { flex-wrap: nowrap; align-items: flex-start; }
+.ai-panel .demo-note .plus-mark { margin-top: 1px; }

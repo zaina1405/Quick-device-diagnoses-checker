@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ask a technician | Device check</title>
-<meta name="description" content="Chat with a repair technician about your check results. Coming soon; until then, use the troubleshooter and repair guides.">
-<meta name="claude:search" content="The Device check Ask a technician page: a light grey chat window with an example exchange, a Coming soon panel with links to the troubleshooter and repair guides, and a disabled message field and Send button.">
+<title>Talk to a technician | Device check</title>
+<meta name="description" content="Talk to a repair technician over video or chat, with your check report attached. Included with Device check Plus: two 20-minute sessions a month.">
+<meta name="claude:search" content="The Device check Technicians page, a Plus member feature: a How it works row of three steps, a booking panel for a 20-minute video or chat session with device, problem, check report and time slot choices, a demo chat with pre-written replies, and four sample technician profiles with initials avatars.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Device check">
-<meta property="og:title" content="Ask a technician | Device check">
-<meta property="og:description" content="Chat with a repair technician about your check results. Coming soon; until then, use the troubleshooter and repair guides.">
+<meta property="og:title" content="Talk to a technician | Device check">
+<meta property="og:description" content="Talk to a repair technician over video or chat, with your check report attached. Included with Device check Plus: two 20-minute sessions a month.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/tech.css">
 <script src="js/boot.js"></script>
-<script type="module" src="js/pages/basic.js"></script>
+<script type="module" src="js/pages/support.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,36 +36,105 @@
       <li><a href="checks.html">Checks</a></li>
       <li><a href="troubleshoot.html">Troubleshoot</a></li>
       <li><a href="guides.html">Guides</a></li>
-      <li><a href="used.html">Buying used</a></li>
-      <li><a href="photo.html">Photo diagnosis</a></li>
-      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="shop.html">Parts</a></li>
+      <li><a href="support.html" aria-current="page">Technicians</a></li>
+      <li><a href="photo.html">AI diagnosis</a></li>
+      <li class="gnav-plus"><a class="nav-plus" href="plus.html">Get Plus</a></li>
     </ul>
   </nav>
 </header>
 <!-- header:end -->
 <main id="main" tabindex="-1">
-  <div class="wrap read">
-    <header class="phead">
-      <h1>Ask a technician</h1>
-      <p class="lead">Talk to a real repair technician about your results before you open anything up.</p>
+  <div class="wrap">
+    <header class="phead tech-head">
+      <p class="tech-kicker"><span class="plus-mark" aria-hidden="true">+</span> Included with Plus</p>
+      <h1>Talk to a technician</h1>
+      <p class="lead">Get a repair technician to walk you through a fix over video or chat, with your check report on screen. Plus includes <span data-tech-sessions>2</span> sessions a month.</p>
     </header>
-    <section class="chat-box" aria-labelledby="chat-h">
-      <div class="chat-head"><p id="chat-h">Technician chat</p><span class="chip s-blocked">Coming soon</span></div>
-      <div class="chat-log" aria-label="Example conversation">
-        <p class="label">Example of how it will work</p>
-        <p class="bubble">Hi, I'm a repair technician. Tell me what's going on with your device and paste your check report if you have one.</p>
-        <p class="bubble you">My phone won't charge unless I hold the cable at an angle.</p>
-        <p class="bubble">That usually means lint in the port. Before anything else, try the "Not charging" steps in the troubleshooter.</p>
+
+    <section class="tech-how" aria-labelledby="how-h">
+      <h2 id="how-h" class="tech-h2">How it works</h2>
+      <ol class="tech-steps">
+        <li>
+          <span class="tech-step-n" aria-hidden="true">1</span>
+          <h3>Run checks and share your report</h3>
+          <p>Test the screen, battery, speakers and more in your browser, then attach the results so the technician starts with the facts.</p>
+        </li>
+        <li>
+          <span class="tech-step-n" aria-hidden="true">2</span>
+          <h3>Book a 20-minute session</h3>
+          <p>Pick your device, the problem and a time that suits you. Choose video if it helps to show the fault, or chat if you'd rather type.</p>
+        </li>
+        <li>
+          <span class="tech-step-n" aria-hidden="true">3</span>
+          <h3>Fix it with a technician watching</h3>
+          <p>They talk you through each step, tell you which part or tool you need, and say plainly when a repair shop is the better call.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tech-app" id="tech-app" aria-label="Book a session">
+      <noscript><p>Booking a session needs JavaScript. You can still read the troubleshooter and repair guides.</p></noscript>
+    </section>
+
+    <section class="tech-chat chat-box" id="tech-chat" aria-labelledby="tech-chat-h" hidden></section>
+
+    <section class="tech-people" aria-labelledby="people-h">
+      <div class="tech-people-head">
+        <p class="tech-sample-label">Sample profiles</p>
+        <h2 id="people-h" class="tech-h2">The kind of technicians you'd talk to</h2>
+        <p class="tech-sample-note">These profiles are examples for the demo, not real people.</p>
       </div>
-      <div class="chat-soon">
-        <p><strong>Chat with a technician isn't available yet.</strong> Until it is, the troubleshooter and guides cover the most common problems.</p>
-        <div class="row"><a class="btn btn-dark" href="troubleshoot.html">Describe a problem</a><a class="btn" href="guides.html">Browse guides</a></div>
-      </div>
-      <form class="chat-input" action="#" aria-label="Message a technician (not available yet)">
-        <label class="sr" for="chat-msg">Message</label>
-        <input id="chat-msg" type="text" placeholder="Chat isn't available yet" disabled>
-        <button class="btn btn-dark" type="submit" disabled>Send</button>
-      </form>
+      <ul class="tech-list" id="tech-list">
+        <li class="tech-card" data-tech="maya">
+          <div class="tech-card-top">
+            <span class="tech-avatar" aria-hidden="true">MR</span>
+            <div>
+              <h3>Maya R.</h3>
+              <p class="tech-years">9 years repairing devices</p>
+            </div>
+          </div>
+          <p class="tech-spec">Phones and tablets: cracked screens, charging ports and battery swaps.</p>
+          <dl class="tech-meta"><dt>Speaks</dt><dd>English, Spanish</dd></dl>
+          <div class="tech-act" data-tech-act></div>
+        </li>
+        <li class="tech-card" data-tech="tomas">
+          <div class="tech-card-top">
+            <span class="tech-avatar" aria-hidden="true">TK</span>
+            <div>
+              <h3>Tomas K.</h3>
+              <p class="tech-years">12 years repairing devices</p>
+            </div>
+          </div>
+          <p class="tech-spec">Laptops: keyboards, trackpads, fans, overheating and storage upgrades.</p>
+          <dl class="tech-meta"><dt>Speaks</dt><dd>English, Polish</dd></dl>
+          <div class="tech-act" data-tech-act></div>
+        </li>
+        <li class="tech-card" data-tech="aiko">
+          <div class="tech-card-top">
+            <span class="tech-avatar" aria-hidden="true">AN</span>
+            <div>
+              <h3>Aiko N.</h3>
+              <p class="tech-years">7 years repairing devices</p>
+            </div>
+          </div>
+          <p class="tech-spec">Liquid damage, speakers, microphones and cameras on phones and tablets.</p>
+          <dl class="tech-meta"><dt>Speaks</dt><dd>English, Japanese</dd></dl>
+          <div class="tech-act" data-tech-act></div>
+        </li>
+        <li class="tech-card" data-tech="daniel">
+          <div class="tech-card-top">
+            <span class="tech-avatar" aria-hidden="true">DO</span>
+            <div>
+              <h3>Daniel O.</h3>
+              <p class="tech-years">5 years repairing devices</p>
+            </div>
+          </div>
+          <p class="tech-spec">Slow or freezing devices, Wi-Fi and Bluetooth, backups and resets.</p>
+          <dl class="tech-meta"><dt>Speaks</dt><dd>English, French</dd></dl>
+          <div class="tech-act" data-tech-act></div>
+        </li>
+      </ul>
     </section>
   </div>
 </main>
@@ -89,15 +159,18 @@
           <li><a href="troubleshoot.html">Troubleshooter</a></li>
           <li><a href="guides.html">Repair guides</a></li>
           <li><a href="used.html">Buying used</a></li>
-          <li><a href="photo.html">Photo diagnosis</a></li>
+          <li><a href="shop.html">Parts shop</a></li>
         </ul>
       </nav>
       <nav aria-label="Help">
         <h2>Help</h2>
         <ul>
+          <li><a href="plus.html">Device check Plus</a></li>
+          <li><a href="support.html" aria-current="page">Technicians</a></li>
+          <li><a href="photo.html">AI diagnosis</a></li>
           <li><a href="faq.html">Questions people ask</a></li>
-          <li><a href="support.html" aria-current="page">Ask a technician</a></li>
           <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="credits.html">Photo credits</a></li>
         </ul>
       </nav>
     </div>

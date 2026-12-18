@@ -13,8 +13,12 @@ Plain HTML, CSS and vanilla JavaScript modules. No framework, no build step, no 
 | `troubleshoot.html` | Symptom troubleshooter. `troubleshoot.html#symptom=<id>&device=<phone\|tablet\|laptop>` jumps to a symptom. |
 | `guides.html` | 58 repair guides with a device filter and search. `guides.html?q=…&d=…` starts filtered, `guides.html#<guide-id>` opens one guide. |
 | `used.html` | Buying used: an inspection checklist with walk-away checks and a verdict, plus a Repair or replace calculator. |
-| `photo.html` | Optional photo diagnosis with Google Gemini (bring your own key, off until you opt in). |
-| `faq.html`, `support.html`, `privacy.html`, `404.html` | Questions, technician chat (coming soon), privacy, not found. |
+| `photo.html` | AI diagnosis. A Plus feature; in this demo members get sample answers until a hosted service is set in `js/config.js` (`AI_PROXY_URL`, see `server/README.md`). Anyone can still use their own Gemini key. |
+| `plus.html` | Device check Plus, the membership. Demo only: turning it on saves a flag in the browser, no payment or account. |
+| `shop.html` | Parts shop with a made-up catalogue, 15% member prices and a cart. Checkout is switched off. |
+| `support.html` | Technician sessions for Plus members: booking demo, sample profiles and a scripted demo chat. Nothing is sent. |
+| `credits.html` | Photo credits for the shop. |
+| `faq.html`, `privacy.html`, `404.html` | Questions, privacy, not found. |
 
 ## Run it locally
 

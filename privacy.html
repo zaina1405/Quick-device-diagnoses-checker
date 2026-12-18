@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy | Device check</title>
-<meta name="description" content="Device check doesn&#39;t collect your data: no accounts, analytics, ads or tracking. What runs locally, what&#39;s saved, and how optional Photo diagnosis works.">
-<meta name="claude:search" content="The Device check privacy page: a sticky local nav with section links above a single readable column of plain-language headings and bullet lists about local checks, browser storage, server logs, optional Photo diagnosis and the open-source code.">
+<meta name="description" content="Device check doesn&#39;t collect your data: no accounts, analytics, ads or tracking. What runs locally, what&#39;s saved, how the Plus demo works, and how optional AI diagnosis works.">
+<meta name="claude:search" content="The Device check privacy page: a sticky local nav with section links above a single readable column of plain-language headings and bullet lists about local checks, browser storage, the demo Plus membership, parts cart and technician chat, Wikimedia Commons photos, server logs, optional AI diagnosis and the open-source code.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Device check">
 <meta property="og:title" content="Privacy | Device check">
-<meta property="og:description" content="Device check doesn&#39;t collect your data: no accounts, analytics, ads or tracking. What runs locally, what&#39;s saved, and how optional Photo diagnosis works.">
+<meta property="og:description" content="Device check doesn&#39;t collect your data: no accounts, analytics, ads or tracking. What runs locally, what&#39;s saved, how the Plus demo works, and how optional AI diagnosis works.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/styles.css">
@@ -35,9 +35,10 @@
       <li><a href="checks.html">Checks</a></li>
       <li><a href="troubleshoot.html">Troubleshoot</a></li>
       <li><a href="guides.html">Guides</a></li>
-      <li><a href="used.html">Buying used</a></li>
-      <li><a href="photo.html">Photo diagnosis</a></li>
-      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="shop.html">Parts</a></li>
+      <li><a href="support.html">Technicians</a></li>
+      <li><a href="photo.html">AI diagnosis</a></li>
+      <li class="gnav-plus"><a class="nav-plus" href="plus.html">Get Plus</a></li>
     </ul>
   </nav>
 </header>
@@ -50,7 +51,7 @@
       <li><a href="#p-checks">Other checks</a></li>
       <li><a href="#p-saved">Saved on your device</a></li>
       <li><a href="#p-servers">Other servers</a></li>
-      <li><a href="#p-photo">Photo diagnosis</a></li>
+      <li><a href="#p-photo">AI diagnosis</a></li>
       <li><a href="#p-source">Open source</a></li>
     </ul>
   </div>
@@ -59,7 +60,7 @@
   <div class="wrap read">
     <header class="phead">
       <h1>Privacy</h1>
-      <p class="lead">Device check doesn't collect your data. There are no accounts, no analytics, no ads and no tracking cookies. The one exception is optional Photo diagnosis, which only sends anything if you turn it on.</p>
+      <p class="lead">Device check doesn't collect your data. There are no accounts, no analytics, no ads and no tracking cookies. Device check Plus is a demo in this version: joining takes no payment and sends nothing. The one exception is optional AI diagnosis, which only sends anything if you turn it on.</p>
     </header>
     <div class="prose">
       <h2 id="camera-mic">Your camera and microphone</h2>
@@ -69,7 +70,7 @@
         <li>The Microphone check has an optional button that records 3 seconds so you can hear yourself. That clip is kept only in your browser's memory, plays back on this page, and is thrown away when the check ends.</li>
         <li>When a check ends, whether you finish it, close it or leave the page, the page switches the camera and microphone off. Your camera light and your browser's camera or mic indicator go off too.</li>
         <li>You can take back permission at any time in your browser's site settings for this site.</li>
-        <li>The one exception is optional <a href="#p-photo">Photo diagnosis</a>. It doesn't turn on your camera or microphone. It only sends photos you pick yourself to Google, and only after you turn it on.</li>
+        <li>The one exception is optional <a href="#p-photo">AI diagnosis</a>. It doesn't turn on your camera or microphone. It only sends photos you pick yourself to Google, and only after you turn it on.</li>
       </ul>
       <p>You can check all of this yourself, because the code is open source<span data-repo></span>.</p>
       <h2 id="p-checks">What happens during the other checks</h2>
@@ -80,22 +81,33 @@
       <h2 id="p-saved">What's saved on your device</h2>
       <p>Check results are saved in your browser's local storage so they're still there next time. They never leave your device. Press <strong>Clear results</strong> on the <a href="checks.html">Checks page</a> to delete them.</p>
       <p>A few smaller things stay in your browser too. The device you pick on the home page, your place in the troubleshooter and your Buying used answers are kept only until you close the tab. If you choose Light or Dark in the footer, that choice is saved until you switch back to Auto. The site also keeps a copy of its own pages in your browser so it can open without a connection.</p>
+      <p>The <a href="#p-plus">Plus demo</a> adds three more things to your browser's local storage: whether the demo membership is on, what's in your parts cart, and how many demo technician sessions you've requested this month. None of it leaves your device. Ending the demo on the <a href="plus.html">Plus page</a> switches the membership off, and clearing this site's data in your browser removes all of it.</p>
+      <h2 id="p-plus">Device check Plus, the parts shop and technicians</h2>
+      <p>Everything to do with Plus is a demo in this version of Device check.</p>
+      <ul>
+        <li><strong>Plus membership.</strong> Joining just stores a flag in your browser's local storage. There's no account, no sign-in and no payment, and nothing is sent to anyone. We never ask for card or bank details.</li>
+        <li><strong>Parts shop.</strong> Your cart is stored only in your browser. No orders are placed, nothing is charged and nothing is shipped.</li>
+        <li><strong>Technician sessions and chat.</strong> Booking a session and chatting with a technician are a demo. Nothing you pick or type is sent, nobody will contact you, and the chat replies are pre-written.</li>
+      </ul>
       <h2 id="p-servers">What other servers can see</h2>
       <ul>
         <li>Like any website, the server hosting these pages may keep standard access logs, such as your IP address and the time you visited.</li>
         <li>The network check sends a few tiny requests to this same site to time your connection.</li>
+        <li>The <a href="shop.html">parts shop</a> and the <a href="credits.html">photo credits</a> page load product photos from Wikimedia Commons (commons.wikimedia.org and upload.wikimedia.org). Your browser asks Wikimedia for those images directly, so Wikimedia sees your IP address, like any website you visit. Wikimedia's own <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">privacy policy</a> applies to those requests.</li>
       </ul>
-      <h2 id="p-photo">Optional Photo diagnosis</h2>
+      <h2 id="p-photo">Optional AI diagnosis</h2>
       <ul>
-        <li>Photo diagnosis is off until you tick the box that turns it on.</li>
-        <li>When you use it, the photos and text you submit are sent straight from your browser to Google's Gemini API, using an API key you provide. They don't pass through any Device check server.</li>
+        <li>In this demo, the hosted AI service for Plus members is switched off. Members get pre-written sample answers, chosen in their own browser, so their photos never leave the device.</li>
+        <li>Anyone can instead use their own Gemini API key. That's off until you tick the box that turns it on.</li>
+        <li>When you use your own key, the photos and text you submit are sent straight from your browser to Google's Gemini API. They don't pass through any Device check server.</li>
         <li>Google's own terms apply to what you send. On Google's free tier, Google may use it to improve its products, and people at Google may review it.</li>
         <li>Your key stays in your browser. If you tick "Remember my key", it's saved in this browser's local storage until you untick it.</li>
         <li>Photos are shrunk before sending, which also removes most hidden photo details such as location.</li>
+        <li>If the project ever turns on its hosted AI service, members' photos and text would pass through that service on their way to Google, still only after you tick the box. The service is built not to store or log them, and this page will say so before it's switched on.</li>
       </ul>
       <h2 id="p-source">Open source</h2>
       <p>Device check is open source, so you don't have to take our word for any of this. You can read every line of the code and check what it does<span id="repo-wrap" data-repo></span>.</p>
-      <p class="mute">Last updated December 2026. If this changes, for example if an optional feature ever sends anything off your device, this page will say so before you use it.</p>
+      <p class="mute">Last updated December 18, 2026. If this changes, for example if an optional feature ever sends anything off your device, this page will say so before you use it.</p>
     </div>
   </div>
 </main>
@@ -120,15 +132,18 @@
           <li><a href="troubleshoot.html">Troubleshooter</a></li>
           <li><a href="guides.html">Repair guides</a></li>
           <li><a href="used.html">Buying used</a></li>
-          <li><a href="photo.html">Photo diagnosis</a></li>
+          <li><a href="shop.html">Parts shop</a></li>
         </ul>
       </nav>
       <nav aria-label="Help">
         <h2>Help</h2>
         <ul>
+          <li><a href="plus.html">Device check Plus</a></li>
+          <li><a href="support.html">Technicians</a></li>
+          <li><a href="photo.html">AI diagnosis</a></li>
           <li><a href="faq.html">Questions people ask</a></li>
-          <li><a href="support.html">Ask a technician</a></li>
           <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="credits.html">Photo credits</a></li>
         </ul>
       </nav>
     </div>

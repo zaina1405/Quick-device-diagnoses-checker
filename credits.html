@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo credits | Device check</title>
+<meta name="description" content="Who took the photos used on Device check, and the open licences they are shared under.">
+<meta name="claude:search" content="Device check photo credits: every photo used on the site with its title, author, licence and source.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Device check">
+<meta property="og:title" content="Photo credits | Device check">
+<meta property="og:description" content="Who took the photos used on Device check, and the open licences they are shared under.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/shop.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/pages/credits.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header:start (the same in every page; only aria-current changes) -->
+<header class="gnav">
+  <nav class="gnav-in" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2l2.1 2.1 4-4.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device check</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ln ln1" d="M4 8.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ln ln2" d="M4 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="gnav-links" id="gnav-links">
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="troubleshoot.html">Troubleshoot</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="shop.html">Parts</a></li>
+      <li><a href="support.html">Technicians</a></li>
+      <li><a href="photo.html">AI diagnosis</a></li>
+      <li class="gnav-plus"><a class="nav-plus" href="plus.html">Get Plus</a></li>
+    </ul>
+  </nav>
+</header>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <div class="wrap credits">
+    <header class="phead">
+      <h1>Photo credits</h1>
+      <p class="lead" id="credits-lead">Every photo used on Device check, who took it and the open licence it is shared under.</p>
+    </header>
+    <div id="credits"></div>
+    <section class="credits-about" aria-labelledby="h-drawings">
+      <h2 id="h-drawings">Drawings and icons</h2>
+      <p>The device drawings, part drawings and icons on this site were made for Device check. They are not photos of real products and show no brand.</p>
+      <p id="credits-fix">If you took a photo listed here and something is wrong with its credit, the source link goes to its original page, where the author and licence are recorded.</p>
+    </section>
+  </div>
+</main>
+
+<!-- footer:start (the same in every page; only aria-current changes) -->
+<footer class="foot">
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p><strong>Device check</strong> is a free, open-source tool for working out what's wrong with a phone, tablet or laptop, and whether it's worth fixing. The checks run in your browser, and camera and microphone checks never upload or save anything.</p>
+        <p id="theme-l">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="theme-l">
+          <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="checks.html">Hardware checks</a></li>
+          <li><a href="troubleshoot.html">Troubleshooter</a></li>
+          <li><a href="guides.html">Repair guides</a></li>
+          <li><a href="used.html">Buying used</a></li>
+          <li><a href="shop.html">Parts shop</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="plus.html">Device check Plus</a></li>
+          <li><a href="support.html">Technicians</a></li>
+          <li><a href="photo.html">AI diagnosis</a></li>
+          <li><a href="faq.html">Questions people ask</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="credits.html" aria-current="page">Photo credits</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>Device check gives general guidance, not a professional diagnosis. If a battery is swollen, hot or damaged, stop using it and get help.</p>
+      <p>Built to keep devices in use for longer.</p>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

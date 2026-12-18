@@ -913,3 +913,65 @@ noscript p { background: var(--warn-bg); padding: 12px 16px; border-radius: var(
   .reveal, .reveal-item { opacity: 1 !important; transform: none !important; filter: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ================= Device check Plus (demo membership) =================
+   Shared by every page. Feature pages own their own CSS files
+   (shop.css, tech.css); only the pieces below are shared. */
+.nav-plus {
+  margin-left: 6px;
+}
+.gnav-links a.nav-plus {
+  opacity: 1; font-weight: 600; color: var(--accent);
+  padding: 0 12px; min-height: 30px; margin-block: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--r-pill);
+}
+.gnav-links a.nav-plus:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gnav-links a.nav-plus.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 900px) {
+  .gnav-links a.nav-plus { margin: var(--s2) 0 0; min-height: 44px; padding: 0 var(--s4); width: auto; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .js .gnav-links a.nav-plus { font-size: 17px; width: auto; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding: 0 var(--s4); min-height: 44px; margin-top: var(--s4); }
+  .js .gnav-links a.nav-plus.on { color: #fff; }
+}
+
+.plus-mark {
+  display: inline-grid; place-items: center; width: 1.35em; height: 1.35em;
+  border-radius: 50%; background: var(--accent); color: #fff;
+  font-weight: 700; font-size: .85em; line-height: 1; flex: none;
+}
+
+/* The "this is a Plus feature" card drawn by plan.js renderGate() */
+.gate {
+  max-width: 680px; margin-inline: auto;
+  background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: var(--r-tile); padding: clamp(var(--s5), 4vw, var(--s7));
+}
+.gate-kicker {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 var(--s3);
+  font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: -.01em;
+}
+.gate-title { margin: 0 0 var(--s3); font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.025em; line-height: 1.12; }
+.gate-body { margin: 0 0 var(--s5); color: var(--ink-2); font-size: 17px; }
+.gate-perks { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s2); }
+.gate-perks li {
+  padding: var(--s3) var(--s4); border-radius: var(--r-panel);
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 15px;
+}
+.gate-perks li strong { color: var(--ink); font-weight: 600; }
+.gate-perks li.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.gate-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s4); }
+.gate-fine { margin: 0; font-size: 13px; color: var(--ink-3); }
+
+/* A slim "you're on the demo membership" note that feature pages can show */
+.demo-note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s3);
+  font-size: 14px; color: var(--ink-2);
+  background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: var(--r-panel); padding: var(--s3) var(--s4);
+}
+.demo-note .plus-mark { font-size: 13px; }
+.demo-badge {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--warn); background: var(--warn-bg); border-radius: 6px; padding: 2px 7px; vertical-align: middle;
+}
+[data-plus-show][hidden] { display: none !important; }

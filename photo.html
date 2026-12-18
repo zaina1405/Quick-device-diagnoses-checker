@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Photo diagnosis | Device check</title>
-<meta name="description" content="Optional: upload photos or screenshots of a device problem and get an AI suggestion from Google Gemini, using your own API key.">
-<meta name="claude:search" content="The Device check Photo diagnosis page: a narrow reading column with a light grey notice explaining that photos go to Google Gemini, an opt-in checkbox, and a form (API key, device, description, photo upload) that only appears after opting in.">
+<title>AI diagnosis | Device check</title>
+<meta name="description" content="A Device check Plus feature: send photos of damage or screenshots of settings and get a plain-English read on what&#39;s wrong. Works with your own Gemini key too.">
+<meta name="claude:search" content="The Device check AI diagnosis page, a Plus feature: a narrow reading column with the heading and a small Plus mark. Guests see the Plus card with a free demo button; members see a form (device, what&#39;s wrong, note, photo upload) that returns a clearly labelled sample answer in this demo. Below both, a collapsed section lets anyone use their own Gemini key after an opt-in checkbox.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Device check">
-<meta property="og:title" content="Photo diagnosis | Device check">
-<meta property="og:description" content="Optional: upload photos or screenshots of a device problem and get an AI suggestion from Google Gemini, using your own API key.">
+<meta property="og:title" content="AI diagnosis | Device check">
+<meta property="og:description" content="A Device check Plus feature: send photos of damage or screenshots of settings and get a plain-English read on what&#39;s wrong. Works with your own Gemini key too.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/ai.css">
 <script src="js/boot.js"></script>
 <script type="module" src="js/pages/photo.js"></script>
 </head>
@@ -35,9 +36,10 @@
       <li><a href="checks.html">Checks</a></li>
       <li><a href="troubleshoot.html">Troubleshoot</a></li>
       <li><a href="guides.html">Guides</a></li>
-      <li><a href="used.html">Buying used</a></li>
-      <li><a href="photo.html" aria-current="page">Photo diagnosis</a></li>
-      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="shop.html">Parts</a></li>
+      <li><a href="support.html">Technicians</a></li>
+      <li><a href="photo.html" aria-current="page">AI diagnosis</a></li>
+      <li class="gnav-plus"><a class="nav-plus" href="plus.html">Get Plus</a></li>
     </ul>
   </nav>
 </header>
@@ -45,10 +47,10 @@
 <main id="main" tabindex="-1">
   <div class="wrap read">
     <header class="phead">
-      <h1>Photo diagnosis <span class="chip s-blocked">Beta</span></h1>
-      <p class="lead">Upload photos of the damage or screenshots of your settings, and an AI model suggests what's wrong. It helps most on iPhone, where browsers can't run some of the hardware checks.</p>
+      <h1>AI diagnosis <span class="plus-tag"><span class="plus-mark" aria-hidden="true">+</span>Plus</span></h1>
+      <p class="lead">Send photos of the damage or screenshots of your settings, and get a plain-English read on what's wrong. It helps most on iPhone, where browsers can't run some of the hardware checks.</p>
     </header>
-    <noscript><p>Photo diagnosis needs JavaScript. Everything else on this site reads fine without it.</p></noscript>
+    <noscript><p>AI diagnosis needs JavaScript. Everything else on this site reads fine without it.</p></noscript>
     <div id="ai"></div>
   </div>
 </main>
@@ -73,15 +75,18 @@
           <li><a href="troubleshoot.html">Troubleshooter</a></li>
           <li><a href="guides.html">Repair guides</a></li>
           <li><a href="used.html">Buying used</a></li>
-          <li><a href="photo.html" aria-current="page">Photo diagnosis</a></li>
+          <li><a href="shop.html">Parts shop</a></li>
         </ul>
       </nav>
       <nav aria-label="Help">
         <h2>Help</h2>
         <ul>
+          <li><a href="plus.html">Device check Plus</a></li>
+          <li><a href="support.html">Technicians</a></li>
+          <li><a href="photo.html" aria-current="page">AI diagnosis</a></li>
           <li><a href="faq.html">Questions people ask</a></li>
-          <li><a href="support.html">Ask a technician</a></li>
           <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="credits.html">Photo credits</a></li>
         </ul>
       </nav>
     </div>

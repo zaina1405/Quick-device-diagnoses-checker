@@ -12,7 +12,7 @@
  * (like Photo diagnosis talking to Google) are never touched, and nothing
  * from the camera, microphone or sensors ever passes through here.
  */
-const VERSION = 'v2.1.0';
+const VERSION = 'v3.0.0';
 const CACHE = `device-check-${VERSION}`;
 
 // Written by the build helper; keep this list in sync with the files.
@@ -71,6 +71,19 @@ const PRECACHE = [
   './support.html',
   './troubleshoot.html',
   './used.html',
+  './plus.html',
+  './shop.html',
+  './credits.html',
+  './css/plus.css',
+  './css/shop.css',
+  './css/tech.css',
+  './css/ai.css',
+  './js/plan.js',
+  './js/data/parts.js',
+  './js/pages/plus.js',
+  './js/pages/shop.js',
+  './js/pages/credits.js',
+  './js/pages/support.js',
   /* precache:end */
 ];
 

@@ -19,6 +19,7 @@
  * Nothing here is required for content to show.
  */
 import { isFramed } from './device.js';
+import { initPlanUI } from './plan.js';
 
 const THEME_KEY = 'device-check:theme';
 const DEVICE_KEY = 'device-check:device';
@@ -30,6 +31,7 @@ export function initSite() {
   document.querySelectorAll('.seg').forEach(initSeg);
   initNavScroll();
   initReveal();
+  initPlanUI();
   registerServiceWorker();
 }
 
