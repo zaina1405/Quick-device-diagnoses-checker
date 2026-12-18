@@ -1,6 +1,6 @@
 # Device check
 
-A free, open-source web app that helps students (and anyone) work out what's wrong with a phone, tablet or laptop before paying for a repair, and whether it's worth fixing. Built for a sustainability project: keep devices in use longer.
+A free, open-source web app that helps students (and anyone) work out what's wrong with a phone, tablet or laptop before paying for a repair, and whether it's worth fixing. Built for a sustainability project to keep devices in use longer.
 
 Plain HTML, CSS and vanilla JavaScript modules. No framework, no build step, no web fonts, no tracking. Every link is relative, so it runs from any static host (GitHub Pages, Netlify, Vercel) or a subfolder.
 
